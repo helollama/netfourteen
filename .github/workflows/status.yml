@@ -1,0 +1,26 @@
+name: Pro status
+# Checks every 30 minutes whether the Gumroad product is published, and updates status.json.
+# The site shows "Pro launches soon" only while Gumroad clearly reports the product as unpublished.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Gumroad
+        run: |
+          page=$(curl -fsSL --max-time 30 https://manhal0.gumroad.com/l/quotekit || true)
+          if printf '%s' "$page" | grep -Eq '(&quot;|")is_published(&quot;|")[[:space:]]*:[[:space:]]*false'; then pro=false; else pro=true; fi
+          printf '{"pro": %s}\n' "$pro" > status.json
+          if ! git diff --quiet -- status.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add status.json
+            git commit -m "Pro status: $pro"
+            git push
+          fi

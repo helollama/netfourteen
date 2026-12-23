@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Net Fourteen: Free Invoice, Quote & Receipt Maker</title>
+<meta name="description" content="Fill in a simple form and download a professional invoice, quote or receipt as a PDF. Free, no sign-up, works offline. Your data stays on your device.">
+<link rel="canonical" href="https://helollama.github.io/netfourteen/app.html">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M10 7h9l5 5v13H10z' fill='%23fff'/%3E%3Cpath d='M13 16h8M13 19.5h8M13 23h5' stroke='%232563eb' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Net Fourteen: the free invoice maker, no sign-up">
+<meta property="og:description" content="Fill in a simple form and download a professional PDF invoice. Free, private, works offline.">
+<meta property="og:image" content="https://helollama.github.io/netfourteen/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#0f172a;--ink2:#334155;--mut:#64748b;--line:#e2e8f0;--acc:#2563eb;--acc2:#1d4ed8;--bg:#f1f5f9;--soft:#eff6ff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brandl{display:flex;align-items:center;gap:10px;margin-right:auto;color:inherit;text-decoration:none;min-width:0}
+.mk{width:32px;height:32px;flex:none}
+.brandl b{font-size:17px;letter-spacing:-.2px}
+.brandl small{display:block;font-size:12px;color:var(--mut);line-height:1.2}
+#badge{font-size:10px;background:var(--ink);color:#fff;border-radius:4px;padding:2px 6px;margin-left:6px;vertical-align:2px;letter-spacing:.5px}
+button,select,.btn{font:inherit;font-size:14px;font-weight:500;padding:8px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;line-height:1.2}
+button:hover,select:hover,.btn:hover{border-color:#cbd5e1;background:#f8fafc}
+.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.p:hover{background:var(--acc2);border-color:var(--acc2)}
+.go{background:var(--ink);color:#fff;border-color:var(--ink)}
+.go:hover{background:#1e293b;border-color:#1e293b}
+.sm{padding:5px 10px;font-size:13px;border-radius:7px}
+.x{border:0;background:none;font-size:22px;line-height:1;padding:2px 6px;color:var(--mut)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tsel{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.tsel select{font-weight:600}
+.menu{position:relative}
+.menu summary{list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.mp{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(15,23,42,.14);padding:6px;width:250px;z-index:30;display:flex;flex-direction:column}
+.mp button,.mp label{border:0;background:none;justify-content:flex-start;width:100%;text-align:left;padding:9px 10px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;display:flex;align-items:center;margin:0}
+.mp button:hover,.mp label:hover{background:#f1f5f9}
+.mp hr{border:0;border-top:1px solid var(--line);margin:5px 4px;width:auto}
+.wel{max-width:1300px;margin:16px auto 0;padding:0 20px}
+.wel>div{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--soft);border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px}
+.wel p{margin:0;flex:1;min-width:240px;color:var(--ink2);font-size:14.5px}
+main{display:grid;grid-template-columns:minmax(330px,440px) 1fr;gap:20px;padding:20px;max-width:1300px;margin:auto}
+main>*{min-width:0}
+.ed{background:#fff;border:1px solid var(--line);border-radius:14px;align-self:start;overflow:hidden}
+.jump{display:none}
+.sec{padding:16px 18px;border-top:1px solid var(--line)}
+.sec:first-of-type{border-top:0}
+.sec h3{display:flex;align-items:center;gap:9px;margin:0;font-size:14.5px;font-weight:650}
+.sec h3 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--acc);font-size:12px;font-weight:700;flex:none}
+.sub{margin:2px 0 10px 31px;font-size:12.5px;color:var(--mut)}
+.ed label{display:block;font-size:12.5px;font-weight:500;color:var(--ink2);margin:10px 0 4px}
+.ed label.btn{display:inline-flex;margin:0;font-size:14px;color:var(--ink)}
+input,textarea,.ed select{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+input[type=color]{padding:2px;height:38px}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}
+textarea{min-height:92px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.lk{display:flex;gap:6px;align-items:center}.lk>:first-child{flex:1}
+.ih,.item{display:grid;grid-template-columns:1fr 56px 84px 30px;gap:6px}
+.ih{font-size:11.5px;color:var(--mut);margin-bottom:4px}
+.item{margin-bottom:6px}
+.item button{padding:4px}
+.qd{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--mut)}
+.plan{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.plh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink2)}
+.prow{display:grid;grid-template-columns:1fr auto 30px;gap:6px;align-items:center;margin-top:8px;padding:8px;background:#f8fafc;border:1px solid var(--line);border-radius:10px}
+.prow>:nth-child(2){grid-column:2/4}
+.prow button{padding:4px}
+.prow .chk{margin:0!important;font-size:13.5px!important;white-space:nowrap}
+#planFoot{margin-top:8px}
+.dph.warn{color:#b45309}
+.sched{margin:28px 0 0 auto;max-width:460px;font-size:13px;break-inside:avoid}
+#doc .sched table{margin:6px 0 0}
+#doc .sched th,#doc .sched td{padding:6px}
+.sched .pd{color:#15803d;font-weight:600}
+.pt{font-style:normal;font-size:10px;font-weight:700;background:#fef3c7;color:#92400e;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px;letter-spacing:.3px}
+.pro-on .pt{display:none}
+body:not(.pro-on) .pro{opacity:.6}
+.chk{display:flex!important;align-items:center;color:var(--ink)!important;font-size:14px!important;margin-top:14px!important}
+.hint{font-size:12.5px;color:var(--mut);margin:12px 0 0}
+.pvh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0 2px 10px;font-size:13px;color:#475569}
+.pvh b{color:var(--ink)}
+.pv{overflow-x:auto}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:9px;font-size:14px;z-index:60;box-shadow:0 8px 24px rgba(15,23,42,.25)}
+#doc{--a:#2563eb;position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;padding:48px;min-height:1000px;min-width:min-content;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.06)}
+#doc h2{font-size:30px;margin:0;color:var(--a);letter-spacing:.5px}
+#doc table{width:100%;border-collapse:collapse;margin:28px 0}
+#doc th,#doc td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+#doc th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}
+#doc .n{text-align:right;white-space:nowrap}
+.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+.mut{color:var(--mut);white-space:pre-line}
+.from{text-align:right}
+.logo{max-height:70px;max-width:220px;display:block;margin:0 0 10px auto}
+.billto{margin-top:34px;position:relative}
+.tot{margin-left:auto;width:280px;max-width:100%}
+.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.tot .t{font-weight:700;border-top:1px solid var(--ink);margin-top:6px;padding-top:8px}
+.dph{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+.iab>div{background:#fef3c7;border-color:#fcd34d}
+.ph{margin:0 0 4px;font-size:14px;color:var(--ink2)}
+.tot .g{font-weight:700;font-size:19px;border-top:2px solid var(--ink);margin-top:6px;padding-top:9px}
+.payl{margin:22px 0 0 auto;width:280px;max-width:100%;border:1px solid color-mix(in srgb,var(--a) 35%,#fff);background:color-mix(in srgb,var(--a) 6%,#fff);border-radius:8px;padding:10px 12px;font-size:13px}
+.payl a{color:var(--a);word-break:break-all;font-weight:600}
+.notes{margin-top:44px}
+.sig{margin:44px 0 0 auto;width:240px;text-align:center;font-size:12px;color:var(--mut)}
+.sig img{max-width:220px;max-height:80px;display:block;margin:0 auto 4px}
+.sig div{border-top:1px solid var(--ink);padding-top:6px}
+.stamp{position:absolute;top:0;right:16px;transform:rotate(-14deg);border:4px solid #16a34a;color:#16a34a;font:800 44px/1 Inter,system-ui,sans-serif;padding:8px 18px;border-radius:8px;opacity:.85;letter-spacing:4px}
+.brand{position:absolute;left:48px;right:48px;bottom:22px;text-align:center;font-size:11px;color:#6b7280}
+.brand a{color:inherit}
+.t-modern .top{background:var(--a);margin:-48px -48px 0;padding:40px 48px}
+.t-modern .top .mut,.t-modern h2{color:#fff!important}
+.t-modern th{background:color-mix(in srgb,var(--a) 10%,#fff)}
+.t-minimal{font-family:Georgia,"Times New Roman",serif}
+.t-minimal h2{color:var(--ink)!important;font-weight:400;font-size:32px!important;text-transform:uppercase;letter-spacing:6px!important}
+.t-minimal .tot .g{border-top-width:1px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:22px;max-width:500px;width:92%;color:var(--ink)}
+dialog:not([open]){display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+dialog::backdrop{background:rgba(15,23,42,.45)}
+dialog h3{margin:0 0 8px;font-size:19px}
+.feat{margin:0 0 6px;font-size:13px;font-weight:600;color:#92400e}
+.ul{padding-left:20px;margin:10px 0 14px}
+.ul li{margin:6px 0}
+.price{margin:0 0 14px;font-size:14px;color:var(--ink2)}
+.price b{font-size:20px;color:var(--ink)}
+.soon{background:#fef3c7;border-radius:8px;padding:8px 10px;font-size:13.5px;color:#92400e}
+.dh{display:flex;justify-content:space-between;align-items:center}
+#dHist{max-width:780px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 14px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats small{display:block;color:var(--mut);font-size:12px}
+.stats b{font-size:15px}
+.flt{display:flex;gap:6px;flex-wrap:wrap}
+.flt button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hl{max-height:48vh;overflow:auto;margin:10px 0}
+.hr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hr .i{flex:1;min-width:200px}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px}
+.s-paid{background:#dcfce7;color:#166534}.s-overdue{background:#fee2e2;color:#991b1b}.s-unpaid{background:#fef3c7;color:#92400e}.s-quote,.s-receipt{background:#e0e7ff;color:#3730a3}
+#tBlock{position:fixed;inset:0;z-index:49}
+#tSpot{position:fixed;z-index:50;border-radius:12px;box-shadow:0 0 0 9999px rgba(15,23,42,.55);pointer-events:none;transition:all .2s}
+#tTip{position:fixed;z-index:51;width:330px;max-width:calc(100vw - 24px);background:#fff;border-radius:12px;padding:16px;box-shadow:0 20px 50px rgba(15,23,42,.3)}
+#tTip h4{margin:0 0 6px;font-size:15.5px}
+#tTip p{margin:0 0 12px;color:var(--ink2);font-size:14px}
+.tb{display:flex;gap:6px;align-items:center}
+.tb small{margin-right:auto;color:var(--mut)}
+#doc,#s1,#s4,#s5{scroll-margin-top:84px}
+.qk-pulse{outline:3px solid #f59e0b!important;outline-offset:3px}
+@media(max-width:900px){main{grid-template-columns:1fr}.jump{display:block;text-align:center;padding:10px;font-size:13.5px;font-weight:600;color:var(--acc);text-decoration:none;background:var(--soft);border-bottom:1px solid var(--line)}}
+@media(max-width:600px){input,textarea,select,.ed select{font-size:16px}header{position:static;padding:10px 12px;gap:6px}.brandl small,.tsel span{display:none}header button,header .btn,header select,header summary{padding:7px 10px;font-size:13.5px;min-height:40px}.wel button,.qd button,#bAdd{min-height:40px}.wel .x{min-width:40px}.dates{flex-wrap:wrap}.dates>:first-child{flex-basis:100%}.wel{padding:0 10px;margin-top:10px}main{padding:10px}#doc{padding:22px}.t-modern .top{margin:-22px -22px 0;padding:24px 22px}.brand{left:22px;right:22px}.stamp{font-size:30px}.stats{grid-template-columns:1fr}.mp{position:fixed;left:10px;right:10px;top:auto;width:auto}}
+@media print{
+@page{margin:12mm;@top-left{content:""}@top-center{content:""}@top-right{content:""}@bottom-left{content:""}@bottom-center{content:""}@bottom-right{content:""}}
+header,.ed,dialog,#toast,.wel,.pvh,#tBlock,#tSpot,#tTip{display:none!important}
+main{display:block;padding:0;max-width:none}
+.pv{overflow:visible!important}
+body{background:#fff}
+#doc{border:0;border-radius:0;padding:0;min-height:0;overflow:visible;box-shadow:none}
+.t-modern .top{margin:0;padding:28px}
+.brand{position:static;margin-top:60px}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><h1 class="vh">Net Fourteen: free invoice, quote and receipt maker</h1>
+<a class="brandl" id="home" href="./"><svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2563eb"/><path d="M10 7h9l5 5v13H10z" fill="#fff"/><path d="M19 7v5h5" fill="#bfdbfe"/><path d="M13 16h8M13 19.5h8M13 23h5" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/></svg><span><b>Net Fourteen</b><b id="badge" hidden>PRO</b><small>Free quote and invoice maker</small></span></a>
+<label class="tsel"><span>Create</span><select id="type" aria-label="Document type"><option value="INVOICE">Invoice</option><option value="QUOTE">Quote</option><option value="RECEIPT">Receipt</option></select></label>
+<button id="bNew" title="Start the next document. Your business details stay.">New</button>
+<button id="bEmail" title="Open your email app with a ready-made message">Email</button>
+<details class="menu" id="more"><summary class="btn">More</summary><div class="mp" id="mp">
+<button id="bHist" class="pro" data-f="History &amp; payments">History &amp; payments<i class="pt">PRO</i></button>
+<button id="bBlank">Start blank</button>
+<button id="bDemo">Load the example</button>
+<hr>
+<button id="bBackup">Back up my data</button>
+<label>Restore a backup<input type="file" id="fRestore" accept=".json,application/json" hidden></label>
+<button id="bOffline" hidden>Download offline copy</button>
+<hr>
+<button id="bTour">Take the 30-second tour</button>
+<button id="bHelp">Help and questions</button>
+</div></details>
+<button id="bPrint" class="p" title="Opens your browser's print window. Choose &quot;Save as PDF&quot; there.">Download PDF</button>
+<a id="goPro" class="btn go" href="https://manhal0.gumroad.com/l/quotekit" target="_blank" rel="noopener">Get Pro: $9</a>
+</header>
+<div class="wel" id="wel" hidden><div><p><b id="welT">This is an example invoice.</b> Type your own details into the form, and the preview updates as you type. When it looks right, click <b>Download PDF</b>.</p><button id="wTour" class="p sm">Take the 30-second tour</button><button id="wBlank" class="sm">Start blank</button><button id="wX" class="x" aria-label="Dismiss">&times;</button></div></div>
+<div class="wel iab" id="iab" hidden><div><p><b>Open this page in Safari or Chrome to download your PDF.</b> Instagram, Facebook, TikTok and LinkedIn open links in their own browser, which can't save PDFs. Tap the &bull;&bull;&bull; menu and choose <b>Open in browser</b>.</p></div></div>
+<div class="wel" id="tpb" hidden><div><p id="tpbT"></p><button id="tpbY" class="p sm">Load example</button><button id="tpbN" class="sm">Keep my invoice</button></div></div>
+<div class="wel" id="aft" role="status" hidden><div><p style="flex:1 1 320px"><b id="aftH"></b> <span id="aftT"></span> Pro is $9 once.</p><button id="aftY" class="p sm">See Pro</button><button id="aftN" class="sm">No thanks</button></div></div>
+<noscript><p style="text-align:center">Net Fourteen needs JavaScript turned on to work.</p></noscript>
+<main>
+<section class="ed" aria-label="Invoice details">
+<a class="jump" href="#doc">See your invoice &darr;</a>
+<div class="sec" id="s1"><h3><i>1</i>Your business</h3><p class="sub">Who the invoice is from.</p>
+<textarea id="from" aria-label="Your business details" placeholder="Your name or company&#10;Address&#10;Email or phone"></textarea></div>
+<div class="sec" id="s2"><h3><i>2</i>Your client</h3><p class="sub">Who you are billing.</p>
+<div class="lk"><select id="clients" class="pro" data-f="Saved clients" aria-label="Saved clients"></select><button id="bSaveClient" class="sm pro" data-f="Saved clients">Save client<i class="pt">PRO</i></button></div>
+<textarea id="to" aria-label="Client details" placeholder="Client name&#10;Address&#10;Email" style="margin-top:8px"></textarea></div>
+<div class="sec" id="s3"><h3><i>3</i>Number and dates</h3>
+<div class="row dates"><div><label for="num">Number</label><input id="num"></div><div><label for="date">Date</label><input id="date" type="date"></div><div><label for="due" id="dueL">Due date</label><input id="due" type="date"></div></div>
+<div class="qd" id="qd"><span id="dueIn">Due in</span><button class="sm" data-d="7">7 days</button><button class="sm" data-d="14">14 days</button><button class="sm" data-d="30">30 days</button></div></div>
+<div class="sec" id="s4"><h3><i>4</i>What you are charging for</h3><p class="sub">One line per product or service. Totals are worked out for you.</p>
+<div class="ih"><span>Description</span><span>Qty</span><span>Price</span><span></span></div>
+<div id="items"></div>
+<div class="row"><button id="bAdd">+ Add item</button><select id="savedItems" class="pro" data-f="Saved items" aria-label="Saved items"></select></div></div>
+<div class="sec" id="s5"><h3><i>5</i>Totals and payment</h3>
+<div class="row"><div><label for="cur">Currency</label><input id="cur"></div><div><label for="tax">Tax %</label><input id="tax" type="text" inputmode="decimal" placeholder="0"></div><div><label for="disc">Discount</label><input id="disc" type="text" inputmode="decimal" placeholder="0"></div></div>
+<div id="depBox"><div id="depF"><label for="dep">Amount already paid</label><input id="dep" type="text" inputmode="decimal" placeholder="0" aria-describedby="depH"><p class="dph" id="depH">A deposit or an earlier payment. The invoice then shows the balance due.</p></div>
+<div class="plan"><div class="plh"><span>Payment plan<i class="pt">PRO</i></span><button id="bPlan" class="sm pro" data-f="Payment plans">Split into payments</button></div><p class="dph" id="planE">Split a big job into a deposit and later payments. Each payment gets its own due date, and you tick it off when it is paid.</p><div id="planRows"></div><div id="planFoot" hidden><button id="bPart" class="sm">+ Add a payment</button><p class="dph" id="planH" aria-live="polite"></p></div></div></div>
+<label for="pay">Pay online link<i class="pt">PRO</i></label><input id="pay" class="pro" data-f="Pay online links" inputmode="url" placeholder="paypal.me/yourname, or a Stripe or Wise link">
+<label for="notes">Notes and payment details</label><textarea id="notes" placeholder="Bank details, payment terms, a thank-you note"></textarea>
+<label class="chk pro" data-f="The PAID stamp"><input type="checkbox" id="paid">Mark as PAID<i class="pt">PRO</i></label></div>
+<div class="sec" id="s6"><h3><i>6</i>Look and language</h3>
+<div class="row"><div><label for="lang">Invoice language</label><select id="lang"><option value="en">English</option><option value="es">Espa&ntilde;ol</option><option value="fr">Fran&ccedil;ais</option><option value="de">Deutsch</option><option value="pt">Portugu&ecirc;s</option><option value="it">Italiano</option><option value="nl">Nederlands</option></select></div><div><label for="tpl">Template<i class="pt">PRO</i></label><select id="tpl" class="pro" data-f="Templates"><option value="classic">Classic</option><option value="modern">Modern</option><option value="minimal">Minimal</option></select></div></div>
+<div class="row"><div><label>Logo<i class="pt">PRO</i></label><div class="lk"><label class="btn pro" data-f="Your logo">Upload<input type="file" id="fLogo" accept="image/*" hidden></label><button id="bNoLogo" class="sm pro" data-f="Your logo" title="Remove logo" aria-label="Remove logo">&times;</button></div></div>
+<div><label>Signature<i class="pt">PRO</i></label><div class="lk"><label class="btn pro" data-f="Your signature">Upload<input type="file" id="fSig" accept="image/*" hidden></label><button id="bNoSig" class="sm pro" data-f="Your signature" title="Remove signature" aria-label="Remove signature">&times;</button></div></div>
+<div><label for="color">Color<i class="pt">PRO</i></label><input type="color" id="color" class="pro" data-f="Brand color"></div></div>
+<p class="hint">Your work saves automatically in this browser. Nothing is uploaded.</p></div>
+</section>
+<section class="pv" aria-label="Preview"><div class="pvh"><b>Live preview</b><span><span id="pvhT">This is what your PDF will look like. In the print window, choose "Save as PDF".</span></span></div><div id="doc"></div></section>
+</main>
+<dialog id="dUp" aria-labelledby="upH">
+<p class="feat" id="upFeat"></p>
+<h3 id="upH">Get paid faster with Net Fourteen Pro</h3>
+<ul class="ul">
+<li><b>A Pay online link</b> on your invoices, for PayPal, Stripe or Wise</li>
+<li><b>A payment tracker</b> that shows what is unpaid and overdue, and writes reminder emails for you</li>
+<li><b>Payment plans</b> that split a big job into a deposit and later payments, each with its own due date</li>
+<li><b>Your brand:</b> logo, signature, color and 3 templates</li>
+<li><b>Saved clients and items</b>, and one-click quote to invoice</li>
+<li><b>Clean PDFs</b> without the "Made with Net Fourteen" line</li>
+</ul>
+<p class="price"><b>$9</b> once. No subscription. 30-day money-back guarantee.</p>
+<p class="soon" id="upSoon" hidden>Pro checkout opens soon. Everything in the free version works now.</p>
+<div class="row"><a id="upBuy" class="btn go" href="https://manhal0.gumroad.com/l/quotekit" target="_blank" rel="noopener">Get Pro for $9</a><button id="upClose">Keep using free</button></div>
+<p class="hint">After you pay, Gumroad emails you an unlock link. Open it in this browser to switch Pro on. Your invoices stay where they are.</p>
+</dialog>
+<dialog id="dHist" aria-labelledby="hH">
+<div class="dh"><h3 id="hH">History &amp; payments</h3><button id="hClose" class="x" aria-label="Close">&times;</button></div>
+<div class="stats" id="stats"></div>
+<div class="flt" id="flt"><button class="sm" data-v="all">All</button><button class="sm" data-v="unpaid">Unpaid</button><button class="sm" data-v="overdue">Overdue</button><button class="sm" data-v="paid">Paid</button><button class="sm" data-v="quote">Quotes</button></div>
+<div class="hl" id="hl"></div>
+<div class="row"><button id="bCsv">Export CSV</button></div>
+</dialog>
+<dialog id="dPdf" aria-labelledby="pdfH"><h3 id="pdfH">Save your PDF</h3><p class="ph">Your browser's print window makes the PDF. Nothing gets printed on paper.</p><ol class="ul" id="pdfSteps"></ol><div class="row"><button id="pdfGo" class="p">Open the print window</button><button id="pdfX">Cancel</button></div></dialog>
+<div id="tBlock" hidden></div><div id="tSpot" hidden></div>
+<div id="tTip" role="dialog" aria-live="polite" hidden><h4 id="tH"></h4><p id="tP"></p><div class="tb"><small id="tN"></small><button id="tSkip" class="sm">Skip</button><button id="tBack" class="sm">Back</button><button id="tNext" class="sm p">Next</button></div></div>
+<div id="toast" hidden></div>
+<script>
+const PRO_BUILD=false,BUY='https://manhal0.gumroad.com/l/quotekit',UNLOCK='cb3408fff345ae5f5754b9648346b3ae3caa787bb5c17cbbaa989da05f1169e0';
+const $=id=>document.getElementById(id),K='qk',DEF='#2563eb',SHOT=/[?&]shot\b/.test(location.search);
+const F=['type','from','to','num','date','due','cur','tax','disc','notes','tpl','color','lang','pay','dep'];
+const LANG={
+en:['INVOICE','QUOTE','RECEIPT','Date','Due','Bill to','Prepared for','Received from','Description','Qty','Price','Amount','Subtotal','Discount','Tax','Total','Notes','PAID','Pay online','Authorized signature','Amount paid','Balance due','Valid until','Payment schedule','Paid'],
+es:['FACTURA','PRESUPUESTO','RECIBO','Fecha','Vencimiento','Facturar a','Preparado para','Recibido de','Descripción','Cant.','Precio','Importe','Subtotal','Descuento','Impuesto','Total','Notas','PAGADO','Pagar en línea','Firma autorizada','Importe pagado','Saldo pendiente','Válido hasta','Calendario de pagos','Pagado'],
+fr:['FACTURE','DEVIS','REÇU','Date','Échéance','Facturé à','Préparé pour','Reçu de','Description','Qté','Prix','Montant','Sous-total','Remise','Taxe','Total','Notes','PAYÉ','Payer en ligne','Signature autorisée','Montant payé','Solde à payer','Valable jusqu\'au','Échéancier','Payé'],
+de:['RECHNUNG','ANGEBOT','QUITTUNG','Datum','Fällig','Rechnung an','Erstellt für','Erhalten von','Beschreibung','Menge','Preis','Betrag','Zwischensumme','Rabatt','Steuer','Gesamt','Hinweise','BEZAHLT','Online bezahlen','Unterschrift','Bereits bezahlt','Offener Betrag','Gültig bis','Zahlungsplan','Bezahlt'],
+pt:['FATURA','ORÇAMENTO','RECIBO','Data','Vencimento','Faturar para','Preparado para','Recebido de','Descrição','Qtd.','Preço','Valor','Subtotal','Desconto','Imposto','Total','Observações','PAGO','Pagar online','Assinatura autorizada','Valor pago','Saldo a pagar','Válido até','Cronograma de pagamentos','Pago'],
+it:['FATTURA','PREVENTIVO','RICEVUTA','Data','Scadenza','Fatturare a','Preparato per','Ricevuto da','Descrizione','Qtà','Prezzo','Importo','Subtotale','Sconto','Imposta','Totale','Note','PAGATO','Paga online','Firma autorizzata','Importo pagato','Saldo da pagare','Valido fino al','Piano dei pagamenti','Pagato'],
+nl:['FACTUUR','OFFERTE','KWITANTIE','Datum','Vervaldatum','Factuur aan','Opgesteld voor','Ontvangen van','Omschrijving','Aantal','Prijs','Bedrag','Subtotaal','Korting','Btw','Totaal','Opmerkingen','BETAALD','Online betalen','Handtekening','Reeds betaald','Openstaand bedrag','Geldig tot','Betalingsschema','Betaald']};
+const LOC={es:'es-ES',fr:'fr-FR',de:'de-DE',pt:'pt-BR',it:'it-IT',nl:'nl-NL'};
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),clone=o=>JSON.parse(JSON.stringify(o)),loc=l=>has(LOC,l)?LOC[l]:undefined;
+const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){if(SHOT)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Could not save: browser storage is full or blocked')}}};
+const PRO=PRO_BUILD||(!SHOT&&LS.get(K+'_pro',0)===1);
+const DEMO={type:'INVOICE',from:'Your Studio\n123 Main Street\nyou@example.com',to:'Acme Co.\n456 Market Street\nSpringfield',num:'INV-001',date:today(),due:'',cur:'$',tax:0,disc:0,notes:'Payment due within 14 days.\nBank transfer or PayPal: you@example.com',tpl:'classic',color:DEF,lang:'en',pay:'',dep:0,plan:[],paid:false,items:[{d:'Website design',q:1,p:1200},{d:'Hosting setup',q:1,p:150},{d:'Logo revisions',q:3,p:80}]};
+let S=SHOT?null:LS.get(K,null),clients=LS.get(K+'_clients',[]),hist=cleanHist(LS.get(K+'_hist',{})),logo=LS.get(K+'_logo',''),sig=LS.get(K+'_sig',''),cat=cleanCat(LS.get(K+'_items',[])),SEEN=LS.get(K+'_seen',0),SALE=true,hf='all',tix=-1;
+const FIRST=!S||typeof S!=='object'||!Array.isArray(S.items);
+if(FIRST)S=clone(DEMO);
+clients=Array.isArray(clients)?clients.filter(c=>typeof c==='string'):[];if(typeof logo!=='string')logo='';if(typeof sig!=='string')sig='';
+function cleanHist(h){const o={};if(h&&typeof h==='object')for(const k in h){const v=h[k];if(k!=='__proto__'&&v&&typeof v==='object'&&Array.isArray(v.items))o[k]=v}return o}
+function cleanCat(c){return Array.isArray(c)?c.filter(i=>i&&typeof i==='object'&&typeof i.d==='string'):[]}
+function norm(){S.items=Array.isArray(S.items)?S.items.filter(i=>i&&typeof i==='object'):[];S.type=['INVOICE','QUOTE','RECEIPT'].includes(S.type)?S.type:'INVOICE';S.tpl=['classic','modern','minimal'].includes(S.tpl)?S.tpl:'classic';S.color=/^#[0-9a-f]{6}$/i.test(S.color)?S.color:DEF;S.lang=has(LANG,S.lang)?S.lang:'en';if(S.cur==null)S.cur='$';if(typeof S.pay!=='string')S.pay='';S.plan=Array.isArray(S.plan)?S.plan.filter(r=>r&&typeof r==='object').map(r=>({d:String(r.d??''),a:String(r.a??''),due:/^\d{4}-\d{2}-\d{2}$/.test(r.due)?r.due:'',ok:!!r.ok})):[]}
+function num(v){v=String(v??'').replace(/[\s'\u00a0]/g,'');const c=v.lastIndexOf(','),d=v.lastIndexOf('.');if(c>d)v=(d<0&&/^-?\d{1,3}(,\d{3})+$/.test(v))?v.replace(/,/g,''):v.replace(/\./g,'').replace(',','.');else v=v.replace(/,/g,'');const n=parseFloat(v);return isFinite(n)?n:0}
+const L=i=>(has(LANG,S.lang)?LANG[S.lang]:LANG.en)[i];
+function fmt(n,c,l){const s=String(c??'$');return s+(/^[A-Za-z]{2,}$/.test(s)?' ':'')+(Math.round(n*100)/100).toLocaleString(loc(l),{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fdt(s,l){const d=new Date(s+'T00:00:00');return s&&!isNaN(d)?d.toLocaleDateString(loc(l),{year:'numeric',month:'short',day:'numeric'}):String(s??'')}
+const money=(n,c)=>esc(fmt(n,c,S.lang));
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+function calc(d){const sub=d.items.reduce((a,i)=>a+num(i.q)*num(i.p),0),disc=Math.max(0,Math.min(num(d.disc),sub)),tax=(sub-disc)*num(d.tax)/100,tot=sub-disc+tax,pd=planOn(d)?d.plan.reduce((a,r)=>a+(r&&r.ok?num(r.a):0),0):num(d.dep),dep=d.type==='INVOICE'?Math.min(Math.max(0,pd),Math.max(0,tot)):0;return{sub,disc,tax,tot,dep,bal:tot-dep}}
+const planOn=d=>PRO&&d.type==='INVOICE'&&Array.isArray(d.plan)&&d.plan.length>0;
+function nextPart(h){return planOn(h)?h.plan.filter(r=>r&&!r.ok&&num(r.a)>0).sort((a,b)=>String(a.due||'9999').localeCompare(String(b.due||'9999')))[0]||null:null}
+function url(v){v=String(v??'').trim();if(!v)return'';if(!/^https?:\/\//i.test(v))v='https://'+v;return/^https?:\/\/[^\s<>"'`]+\.[^\s<>"'`]{2,}$/i.test(v)?v:''}
+const first=s=>String(s??'').split('\n')[0].trim(),mailOf=s=>(String(s??'').match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)||[''])[0];
+function mail(to,sub,body){location.href='mailto:'+to+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+const isDemo=()=>S.from===DEMO.from&&S.to===DEMO.to&&S.notes===DEMO.notes&&JSON.stringify(S.items.map(i=>[i.d,num(i.q),num(i.p)]))===JSON.stringify(DEMO.items.map(i=>[i.d,i.q,i.p]))&&!num(S.dep)&&!(S.plan||[]).length;
+let num0='';
+function numFor(ty){return nextNum(lastNum(ty)||(({QUOTE:'Q',RECEIPT:'R'}[ty]||'INV')+'-000'))}
+function load(){norm();num0=S.num;F.forEach(f=>$(f).value=S[f]??'');$('paid').checked=!!S.paid;if(!PRO){$('tpl').value='classic';$('color').value=DEF;$('paid').checked=false;$('pay').value=''}drawItems();drawPlan();render()}
+function save(){F.forEach(f=>S[f]=$(f).value);S.paid=$('paid').checked;LS.set(K,S);render()}
+function seen(){$('wel').hidden=$('aft').hidden=true;if(SEEN)return;SEEN=1;LS.set(K+'_seen',1)}
+function edit(){save();seen()}
+function drawItems(){$('items').innerHTML=S.items.map((it,i)=>`<div class="item"><input data-i="${i}" data-k="d" value="${esc(it.d)}" placeholder="Description" aria-label="Description"><input data-i="${i}" data-k="q" type="text" inputmode="decimal" value="${esc(it.q)}" placeholder="1" aria-label="Quantity"><input data-i="${i}" data-k="p" type="text" inputmode="decimal" value="${esc(it.p)}" placeholder="0.00" aria-label="Price"><button data-del="${i}" title="Remove item" aria-label="Remove item">&times;</button></div>`).join('')}
+function drawClients(){$('clients').innerHTML='<option value="">Saved clients…</option>'+clients.map((c,i)=>`<option value="${i}">${esc(first(c))}</option>`).join('')}
+function drawCat(){$('savedItems').innerHTML='<option value="">Saved items…</option>'+cat.map((c,i)=>`<option value="${i}">${esc(c.d)}${String(c.p??'')!==''?' · '+esc(fmt(num(c.p),S.cur,S.lang)):''}</option>`).join('')+'<option value="save">+ Save these items for next time</option>'+(cat.length?'<option value="clear">Clear saved items</option>':'')}
+function drawPlan(){const rows=PRO&&Array.isArray(S.plan)?S.plan:[],on=rows.length>0;$('planRows').innerHTML=rows.map((r,i)=>`<div class="prow"><input data-j="${i}" data-k="d" value="${esc(r.d)}" placeholder="${i?'Payment name':'Deposit'}" aria-label="Payment ${i+1} name"><input data-j="${i}" data-k="a" type="text" inputmode="decimal" value="${esc(r.a)}" placeholder="0.00" aria-label="Payment ${i+1} amount"><input data-j="${i}" data-k="due" type="date" value="${esc(r.due)}" aria-label="Payment ${i+1} due date"><label class="chk"><input type="checkbox" data-j="${i}" data-k="ok"${r.ok?' checked':''}>Paid</label><button data-pdel="${i}" title="Remove this payment" aria-label="Remove payment ${i+1}">&times;</button></div>`).join('');$('planFoot').hidden=!on;$('bPlan').hidden=on;$('planE').hidden=on;$('depF').hidden=on}
+function planNote(c){if(!planOn(S))return;const s=S.plan.reduce((a,r)=>a+num(r.a),0),df=Math.round((c.tot-s)*100)/100,f=v=>fmt(v,S.cur,S.lang),h=$('planH');h.classList.toggle('warn',df!==0);h.textContent=df===0?'The payments add up to the total, '+f(c.tot)+'. Tick Paid when each one comes in.':'The payments add up to '+f(s)+', which is '+f(Math.abs(df))+(df>0?' less':' more')+' than the total.'}
+function render(){
+const d=S,c=calc(d),cur=d.cur,doc=$('doc'),k={QUOTE:1,RECEIPT:2}[d.type]||0,pu=PRO&&d.type==='INVOICE'?url(d.pay):'';
+$('depBox').hidden=d.type!=='INVOICE';planNote(c);$('welT').textContent='This is an example '+['invoice','quote','receipt'][k]+'.';$('dueL').textContent=k===1?'Valid until':'Due date';$('due').parentElement.style.display=$('qd').style.display=k===2?'none':'';$('dueIn').textContent=k===1?'Valid for':'Due in';doc.className='t-'+(PRO?d.tpl:'classic');doc.style.setProperty('--a',PRO?d.color:DEF);
+const lg=PRO&&/^data:image\//.test(logo)?`<img class="logo" src="${esc(logo)}" alt="">`:'',sg=PRO&&/^data:image\//.test(sig)?`<div class="sig"><img src="${esc(sig)}" alt=""><div>${L(19)}</div></div>`:'';
+doc.innerHTML=`<div class="top"><div><h2>${L(k)}</h2><div class="mut">#${esc(d.num)}\n${L(3)}: ${esc(fdt(d.date,d.lang))}${d.due&&k!==2?'\n'+L(k===1?22:4)+': '+esc(fdt(d.due,d.lang)):''}</div></div><div class="from">${lg}<div class="mut">${esc(d.from)}</div></div></div>`+
+`<div class="billto"><b>${L(5+k)}</b><div class="mut">${esc(d.to)}</div>${PRO&&d.paid?`<div class="stamp">${L(17)}</div>`:''}</div>`+
+`<table><tr><th>${L(8)}</th><th class="n">${L(9)}</th><th class="n">${L(10)}</th><th class="n">${L(11)}</th></tr>${d.items.map(i=>`<tr><td>${esc(i.d)}</td><td class="n">${esc(num(i.q).toLocaleString(loc(d.lang),{maximumFractionDigits:3}))}</td><td class="n">${money(num(i.p),cur)}</td><td class="n">${money(num(i.q)*num(i.p),cur)}</td></tr>`).join('')}</table>`+
+`<div class="tot"><div><span>${L(12)}</span><span>${money(c.sub,cur)}</span></div>${c.disc?`<div><span>${L(13)}</span><span>−${money(c.disc,cur)}</span></div>`:''}${num(d.tax)?`<div><span>${L(14)} (${esc(d.tax)}%)</span><span>${money(c.tax,cur)}</span></div>`:''}<div class="${c.dep?'t':'g'}"><span>${L(15)}</span><span>${money(c.tot,cur)}</span></div>${c.dep?`<div><span>${L(20)}</span><span>−${money(c.dep,cur)}</span></div><div class="g"><span>${L(21)}</span><span>${money(c.bal,cur)}</span></div>`:''}</div>`+
+(planOn(d)?`<div class="sched"><b>${L(23)}</b><table><tr><th>${L(8)}</th><th>${L(4)}</th><th class="n">${L(11)}</th><th class="n"></th></tr>${d.plan.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(fdt(r.due,d.lang))}</td><td class="n">${money(num(r.a),cur)}</td><td class="n">${r.ok?`<span class="pd">${L(24)}</span>`:''}</td></tr>`).join('')}</table></div>`:'')+(pu?`<div class="payl"><b>${L(18)}</b><br><a href="${esc(pu)}" target="_blank" rel="noopener">${esc(pu.replace(/^https?:\/\//i,''))}</a></div>`:'')+
+(d.notes?`<div class="notes"><b>${L(16)}</b><div class="mut">${esc(d.notes)}</div></div>`:'')+sg+
+(PRO?'':'<div class="brand">Made with Net Fourteen, the free invoice maker · <a href="https://helollama.github.io/netfourteen/">helollama.github.io/netfourteen</a></div>')}
+function dl(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function snap(){if(!PRO||!S.num||S.num==='__proto__')return;const c=calc(S);hist[S.num]=Object.assign(clone(S),{total:c.tot,bal:c.bal,saved:Date.now()});LS.set(K+'_hist',hist)}
+function nextNum(n){n=String(n||'INV-000');const m=n.match(/^(.*?)(\d+)(\D*)$/);for(let i=1;i<1000;i++){const r=m?m[1]+String(+m[2]+i).padStart(m[2].length,'0')+m[3]:n+'-'+(i+1);if(!has(hist,r))return r}return n+'-'+Date.now()}
+function lastNum(t){let b=null;for(const k in hist)if(hist[k].type===t&&(!b||(hist[k].saved||0)>(hist[b].saved||0)))b=k;return b}
+function status(h){if(h.type==='QUOTE')return'quote';if(h.type==='RECEIPT')return'receipt';if(h.paid||(+h.total>0&&h.bal!=null&&Math.round(+h.bal*100)<=0))return'paid';const n=nextPart(h),due=n&&n.due?n.due:h.due;return due&&due<today()?'overdue':'unpaid'}
+const SL={paid:'Paid',overdue:'Overdue',unpaid:'Unpaid',quote:'Quote',receipt:'Receipt'};
+const owed=h=>h.bal!=null&&isFinite(+h.bal)?+h.bal:(+h.total||0);
+function sums(list,b){const o={};list.forEach(h=>{const c=String(h.cur??'$');o[c]=(o[c]||0)+(b?owed(h):(+h.total||0))});const ks=Object.keys(o);return ks.length?ks.map(c=>esc(fmt(o[c],c))).join(' + '):esc(fmt(0,S.cur))}
+function drawHist(){const all=Object.keys(hist).sort((a,b)=>(hist[b].saved||0)-(hist[a].saved||0)).map(k=>({k,h:hist[k],s:status(hist[k])})),by=l=>all.filter(x=>l.includes(x.s)).map(x=>x.h);
+$('stats').innerHTML=`<div><small>Owed to you</small><b>${sums(by(['unpaid','overdue']),1)}</b></div><div><small>Overdue</small><b>${sums(by(['overdue']),1)}</b></div><div><small>Paid</small><b>${sums(by(['paid']))}</b></div>`;
+document.querySelectorAll('#flt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===hf));
+const rows=all.filter(x=>hf==='all'||x.s===hf||(hf==='unpaid'&&x.s==='overdue'));
+$('hl').innerHTML=rows.length?rows.map(({k,h,s})=>{const e=esc(k),np=(s==='unpaid'||s==='overdue')&&nextPart(h);return`<div class="hr"><div class="i"><b>${e}</b><span class="pill s-${s}">${SL[s]}</span><br><span class="hint">${esc(first(h.to))||'No client'} · ${esc(fdt(h.date))} · ${esc(fmt(+h.total||0,h.cur))}${(s==='unpaid'||s==='overdue')&&owed(h)<(+h.total||0)?' · Balance due '+esc(fmt(owed(h),h.cur)):''}${np?' · Next payment '+esc(fmt(Math.min(num(np.a),owed(h)),h.cur))+(np.due?' on '+esc(fdt(np.due)):''):''}</span></div><button class="sm" data-a="open" data-k="${e}">Open</button><button class="sm" data-a="dup" data-k="${e}">Duplicate</button>`+
+(h.type==='INVOICE'&&(h.paid||s!=='paid')?`<button class="sm" data-a="paid" data-k="${e}">${h.paid?'Mark unpaid':'Mark paid'}</button>`:'')+(h.type==='QUOTE'?`<button class="sm" data-a="conv" data-k="${e}">Make invoice</button>`:'')+(s==='unpaid'||s==='overdue'?`<button class="sm" data-a="remind" data-k="${e}">Remind</button>`:'')+
+`<button class="sm" data-a="rm" data-k="${e}" title="Delete" aria-label="Delete ${e}">&times;</button></div>`}).join(''):`<p class="hint">${all.length?'Nothing here yet.':'Your documents appear here when you download a PDF, email one, or click New.'}</p>`}
+function upsell(f){$('upFeat').textContent=f?'Pro feature: '+f:'';$('more').open=false;const d=$('dUp');if(d.showModal)d.showModal();else if(confirm('This is a Net Fourteen Pro feature ($9, pay once). Open the Pro page?'))open(BUY)}
+const TOUR=[['s1','Start with your details','Type your business name, address and email. They appear at the top of the invoice.'],['s4','Add what you charge for','One line per product or service, with a quantity and a price. The totals are worked out for you.'],['doc','Watch your invoice update','This is your invoice. It changes as you type, and it is exactly what the PDF will look like.'],['bPrint','Download the PDF','Click here and choose "Save as PDF". Then email the file to your client. Questions? Click Help at the bottom right.']];
+function tour(i){tix=i;const on=i>=0&&i<TOUR.length;['tSpot','tTip','tBlock'].forEach(x=>$(x).hidden=!on);if(!on)return;const t=TOUR[i],el=$(t[0]);$('tH').textContent=t[1];$('tP').textContent=t[2];$('tN').textContent=(i+1)+' of '+TOUR.length;$('tBack').hidden=!i;$('tNext').textContent=i===TOUR.length-1?'Done':'Next';el.scrollIntoView({block:el.offsetHeight>innerHeight*.7?'start':'center'});place();$('tNext').focus()}
+function place(){if(tix<0)return;const r=$(TOUR[tix][0]).getBoundingClientRect(),vw=innerWidth,vh=innerHeight,t=Math.max(r.top-6,8),l=Math.max(r.left-6,8),b=Math.min(r.bottom+6,vh-8),rt=Math.min(r.right+6,vw-8),s=$('tSpot').style,tip=$('tTip');s.top=t+'px';s.left=l+'px';s.width=Math.max(rt-l,0)+'px';s.height=Math.max(b-t,0)+'px';const th=tip.offsetHeight,tw=tip.offsetWidth;let y=b+12;if(y+th>vh-8)y=t-th-12;if(y<8)y=vh-th-16;tip.style.top=y+'px';tip.style.left=Math.min(Math.max(l,12),vw-tw-12)+'px'}
+document.body.classList.toggle('pro-on',PRO);$('badge').hidden=!PRO;$('goPro').hidden=PRO;$('goPro').href=$('upBuy').href=BUY;if(PRO_BUILD)$('home').removeAttribute('href');$('bOffline').hidden=!(PRO&&!PRO_BUILD&&/^https?:$/.test(location.protocol));
+if(!PRO)['click','mousedown','keydown'].forEach(t=>document.addEventListener(t,e=>{if(t==='keydown'&&/^(Tab|Escape)$/.test(e.key))return;const p=e.target.closest&&e.target.closest('.pro');if(p){e.preventDefault();e.stopPropagation();if(t==='click')upsell(p.dataset.f)}},true));
+F.forEach(f=>$(f).addEventListener('input',edit));$('paid').addEventListener('change',edit);
+$('type').addEventListener('input',()=>{const n=$('num'),ty=$('type').value,m=n.value.match(/^(INV|Q|R)-(\d+)$/),p={INVOICE:'INV',QUOTE:'Q',RECEIPT:'R'}[ty];if(!m||!p||m[1]===p)return;const v=p+'-'+m[2];n.value=v===num0||!has(hist,v)?v:numFor(ty);save()});
+$('items').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i==null||!S.items[i])return;S.items[i][t.dataset.k]=t.value;edit()});
+$('items').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;S.items.splice(+i,1);drawItems();edit()});
+$('bAdd').onclick=()=>{S.items.push({d:'',q:1,p:''});drawItems();edit();$('items').lastElementChild.firstElementChild.focus()};
+['input','change'].forEach(t=>$('planRows').addEventListener(t,e=>{const x=e.target,j=x.dataset.j;if(j==null||!S.plan[j])return;S.plan[j][x.dataset.k]=x.type==='checkbox'?x.checked:x.value;edit()}));
+$('planRows').addEventListener('click',e=>{const j=e.target.dataset.pdel;if(j==null)return;S.plan.splice(+j,1);drawPlan();edit()});
+$('bPlan').onclick=()=>{if(!PRO)return;const t=Math.max(0,Math.round(calc(S).tot*100)/100),dp=Math.min(Math.max(0,num(S.dep)),t),a=dp>0?dp:Math.round(t*50)/100;S.plan=[{d:'Deposit',a:String(a),due:S.date||today(),ok:dp>0},{d:'Final payment',a:String(Math.round((t-a)*100)/100),due:S.due||'',ok:false}];drawPlan();edit();$('planRows').querySelector('input').focus()};
+$('bPart').onclick=()=>{const s=S.plan.reduce((x,r)=>x+num(r.a),0),left=Math.round((calc(S).tot-s)*100)/100;S.plan.push({d:'Payment '+(S.plan.length+1),a:left>0?String(left):'',due:'',ok:false});drawPlan();edit();$('planRows').lastElementChild.querySelector('input').focus()};
+$('qd').onclick=e=>{const n=+e.target.dataset.d;if(!n)return;const b=new Date(($('date').value||today())+'T00:00:00');if(isNaN(b))return;b.setDate(b.getDate()+n);b.setMinutes(b.getMinutes()-b.getTimezoneOffset());$('due').value=b.toISOString().slice(0,10);edit()};
+$('bNew').onclick=()=>{snap();S=Object.assign({},S,{num:nextNum(S.num),items:[{d:'',q:1,p:''}],to:'',date:today(),due:'',dep:0,plan:[],paid:false});load();save();seen();toast('New '+S.type.toLowerCase()+' '+S.num)};
+function blank(){if(!isDemo()&&!confirm('Clear this invoice and start a blank one? Your business details stay.'))return;snap();const own=S.from!==DEMO.from;S=Object.assign(clone(DEMO),{type:S.type,from:own?S.from:'',to:'',items:[{d:'',q:1,p:''}],notes:'',num:own&&S.num?nextNum(S.num):numFor(S.type),cur:S.cur,lang:S.lang,tpl:S.tpl,color:S.color,pay:S.pay});load();save();seen();$('from').focus();toast('Blank '+S.type.toLowerCase()+' ready')}
+$('bBlank').onclick=$('wBlank').onclick=blank;
+$('bDemo').onclick=()=>{if(!isDemo()&&!confirm('Replace this invoice with the example?'))return;snap();S=clone(DEMO);S.date=today();load();save()};
+const UA=navigator.userAgent,IAB=/FBA[NV]|FB_IAB|Instagram|LinkedInApp|TikTok|musical_ly|; wv\)/.test(UA),IOS=/iP(hone|ad|od)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),AND=/Android/i.test(UA);
+function doPrint(){snap();seen();const t=document.title;document.title=[S.num,first(S.to)].filter(Boolean).join(' - ')||'Net Fourteen';print();document.title=t;after()}
+const NEXT={INVOICE:'The free version keeps only the invoice on your screen. Pro saves every one, shows which are unpaid or overdue, and writes the reminder email for you.',QUOTE:'The free version keeps only the quote on your screen. Pro saves every one, and turns it into an invoice in one click when your client says yes.',RECEIPT:'Pro adds your logo and signature, and removes the "Made with Net Fourteen" line.'};
+function after(){if(PRO||isDemo()||LS.get(K+'_after',0))return;$('aftH').textContent='Ready to send '+(S.num||'it')+'?';$('aftT').textContent=NEXT[S.type];$('aft').hidden=false;$('aft').scrollIntoView({block:'center'})}
+$('aftY').onclick=()=>{$('aft').hidden=true;upsell()};$('aftN').onclick=()=>{$('aft').hidden=true;LS.set(K+'_after',1)};
+$('bPrint').onclick=()=>{if(IAB)return alert('To save a PDF, open this page in Safari or Chrome. Tap the ••• menu and choose Open in browser.');if(LS.get(K+'_pdf',0))return doPrint();$('pdfSteps').innerHTML=(IOS?['Tap <b>Open the print window</b>.','Tap the Share button at the top of the print screen.','Choose <b>Save to Files</b>.']:AND?['Tap <b>Open the print window</b>.','At the top, choose <b>Save as PDF</b> as the printer.','Tap the round PDF button to download it.']:['Click <b>Open the print window</b>.','Set the printer, or Destination, to <b>Save as PDF</b>.','Click <b>Save</b>.']).map(x=>'<li>'+x+'</li>').join('');const d=$('dPdf');if(d.showModal)d.showModal();else doPrint()};
+$('pdfGo').onclick=()=>{LS.set(K+'_pdf',1);$('dPdf').close();doPrint()};$('pdfX').onclick=()=>$('dPdf').close();
+if(IOS)$('pvhT').textContent='This is what your PDF will look like. In the print window, tap Share, then Save to Files.';
+$('bEmail').onclick=()=>{snap();seen();const k={INVOICE:'invoice',QUOTE:'quote',RECEIPT:'receipt'}[S.type],who=first(S.from),cl=first(S.to),pu=PRO&&S.type==='INVOICE'?url(S.pay):'',c=calc(S);mail(mailOf(S.to),k[0].toUpperCase()+k.slice(1)+' '+S.num+(who?' from '+who:''),`Hi${cl?' '+cl:''},\n\nPlease find attached ${k} ${S.num} for ${fmt(c.tot,S.cur)}${c.dep?`. You have already paid ${fmt(c.dep,S.cur)}, so the balance due is ${fmt(c.bal,S.cur)}`:''}${S.type==='INVOICE'&&S.due?', due on '+fdt(S.due):''}.${S.type==='QUOTE'?(S.due?' The price is valid until '+fdt(S.due)+'.':'')+'\n\nTo go ahead, just reply to this email. Let me know if you have any questions.':''}${planOn(S)?'\n\nPayment schedule:\n'+S.plan.map(r=>(String(r.d).trim()||'Payment')+': '+fmt(num(r.a),S.cur)+(r.due?', due '+fdt(r.due):'')+(r.ok?', paid':'')).join('\n'):''}${pu?'\n\nYou can pay online here: '+pu:''}\n\nThank you,\n${who}`);setTimeout(()=>toast('Attach your PDF to the email before you send it'),400)};
+$('bBackup').onclick=()=>dl(JSON.stringify({app:'net-fourteen',v:3,doc:S,clients,hist,logo,sig,items:cat}),'net-fourteen-backup-'+today()+'.json','application/json');
+$('fRestore').onchange=e=>{const f=e.target.files[0];e.target.value='';$('more').open=false;if(!f)return;const r=new FileReader();r.onload=()=>{let j=null;try{j=JSON.parse(r.result)}catch(x){}const d=j&&typeof j==='object'?(j.doc||j):null;if(!d||typeof d!=='object'||!Array.isArray(d.items))return alert('That file is not a Net Fourteen backup.');S=d;norm();if(Array.isArray(j.clients))clients=j.clients.filter(c=>typeof c==='string');if(j.hist)hist=cleanHist(j.hist);if(typeof j.logo==='string')logo=j.logo;if(typeof j.sig==='string')sig=j.sig;if(j.doc&&Array.isArray(j.items))cat=cleanCat(j.items);drawClients();drawCat();load();LS.set(K,S);LS.set(K+'_clients',clients);LS.set(K+'_hist',hist);LS.set(K+'_logo',logo);LS.set(K+'_sig',sig);LS.set(K+'_items',cat);seen();toast('Backup restored')};r.readAsText(f)};
+function img(e,max,set){const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>max)return alert('Please choose an image under '+(max/1e6)+' MB.');const r=new FileReader();r.onload=()=>set(r.result);r.readAsDataURL(f)}
+$('fLogo').onchange=e=>img(e,1e6,v=>{logo=v;LS.set(K+'_logo',logo);render();toast('Logo added')});
+$('fSig').onchange=e=>img(e,5e5,v=>{sig=v;LS.set(K+'_sig',sig);render();toast('Signature added')});
+$('bNoLogo').onclick=()=>{logo='';LS.set(K+'_logo','');render()};
+$('bNoSig').onclick=()=>{sig='';LS.set(K+'_sig','');render()};
+$('clients').onchange=e=>{const c=clients[e.target.value];if(c!=null){$('to').value=c;edit()}e.target.value=''};
+$('bSaveClient').onclick=()=>{const t=$('to').value.trim();if(!t)return toast('Type the client details first');if(!clients.includes(t)){clients.push(t);LS.set(K+'_clients',clients);drawClients()}toast('Client saved')};
+$('savedItems').onchange=e=>{const v=e.target.value;e.target.value='';if(v==='save'){let n=0;S.items.forEach(i=>{const d=String(i.d??'').trim();if(!d)return;const j=cat.findIndex(c=>c.d===d),o={d,p:i.p??''};if(j<0){cat.push(o);n++}else cat[j]=o});LS.set(K+'_items',cat);drawCat();toast(n?n+' item'+(n>1?'s':'')+' saved for next time':'Your saved items are up to date')}else if(v==='clear'){if(confirm('Clear all saved items?')){cat=[];LS.set(K+'_items',cat);drawCat()}}else if(v!==''&&cat[v]){if(S.items.length===1&&!S.items[0].d&&!S.items[0].p)S.items=[];S.items.push({d:cat[v].d,q:1,p:cat[v].p});drawItems();edit();toast('Added: '+cat[v].d)}};
+$('bHist').onclick=()=>{hf='all';drawHist();$('dHist').showModal()};
+$('hClose').onclick=()=>$('dHist').close();
+$('flt').onclick=e=>{const v=e.target.dataset.v;if(v){hf=v;drawHist()}};
+$('hl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,a=b.dataset.a;if(!has(hist,k))return;const h=hist[k];
+if(a==='open'){snap();S=clone(h);delete S.total;delete S.saved;load();LS.set(K,S);$('dHist').close()}
+else if(a==='dup'||a==='conv'){snap();const n=clone(h);delete n.total;delete n.saved;delete n.bal;if(a==='conv'){n.type='INVOICE';n.num=nextNum(lastNum('INVOICE')||'INV-000')}else n.num=nextNum(h.num||k);Object.assign(n,{date:today(),due:'',dep:0,paid:false,plan:(Array.isArray(n.plan)?n.plan:[]).map(r=>Object.assign({},r,{ok:false,due:''}))});S=n;load();save();$('dHist').close();toast((a==='conv'?'Invoice ':'Copy ')+S.num+' created')}
+else if(a==='paid'){h.paid=!h.paid;LS.set(K+'_hist',hist);if(S.num===k){S.paid=h.paid;$('paid').checked=h.paid;LS.set(K,S);render()}drawHist()}
+else if(a==='remind'){const c=first(h.to),late=status(h)==='overdue',pu=url(h.pay),np=nextPart(h),na=np?Math.min(num(np.a),owed(h)):0,dd=np&&np.due?np.due:h.due;mail(mailOf(h.to),'Reminder: invoice '+k+(late?' is overdue':''),`Hi${c?' '+c:''},\n\nThis is a friendly reminder that ${np?'the next payment on invoice '+k+', '+(String(np.d).trim()||'payment')+' for '+fmt(na,h.cur)+',':owed(h)<(+h.total||0)?'the balance of '+fmt(owed(h),h.cur)+' on invoice '+k:'invoice '+k+' for '+fmt(+h.total||0,h.cur)}${dd?(late?' was due on ':' is due on ')+fdt(dd):' is still unpaid'}${late?' and is still unpaid':''}.${np&&owed(h)-na>=0.01?' The total still to pay on this invoice is '+fmt(owed(h),h.cur)+'.':''}${pu?'\n\nYou can pay online here: '+pu:''}\n\nPlease let me know if you have any questions.\n\nThank you,\n${first(h.from)}`)}
+else if(a==='rm'&&confirm('Delete '+k+' from history?')){delete hist[k];LS.set(K+'_hist',hist);drawHist()}};
+$('bCsv').onclick=()=>{const q=v=>{if(typeof v==='number')return String(v);v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};const rows=[['Number','Type','Date','Due','Client','Total','Amount paid','Balance due','Currency','Status','Next payment','Next payment due']].concat(Object.keys(hist).map(k=>{const h=hist[k],st=status(h),t=+h.total||0,r=v=>Math.round(v*100)/100,np=(st==='unpaid'||st==='overdue')&&nextPart(h);return[k,h.type,h.date,h.due,first(h.to),r(t),h.type==='INVOICE'?r(st==='paid'?t:t-owed(h)):0,h.type==='INVOICE'&&st!=='paid'?r(owed(h)):0,h.cur,SL[st],np?r(Math.min(num(np.a),owed(h))):'',np?np.due:'']}));dl('\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'net-fourteen-history.csv','text/csv;charset=utf-8')};
+$('bOffline').onclick=async()=>{const f='PRO_BUILD=',tag='<script src="help.js" defer><'+'/script>';try{const[r,h]=await Promise.all([fetch('app.html',{cache:'no-store'}),fetch('help.js',{cache:'no-store'})]);let t=r.ok?await r.text():'';const hj=h.ok?await h.text():'';if(!t.includes('const '+f+'false')||!t.includes(tag)||!hj)throw 0;t=t.replace('const '+f+'false','const '+f+'true').replace(/<title>[^<]*<\/title>/,'<title>Net Fourteen Pro</title>').replace(/<link rel="canonical"[^>]*>\n?/,'').replace(tag,()=>'<script>\n'+hj+'<'+'/script>');dl(t,'net-fourteen-pro.html','text/html');setTimeout(()=>alert('Offline copy downloaded: net-fourteen-pro.html\n\nOpen it from your Downloads folder in Chrome, Edge, Firefox or Safari on your computer.\n\nYour saved data stays in this browser. To move it, click More > Back up my data here, then More > Restore a backup in the offline copy.'),300)}catch(e){alert('Could not make the offline copy. Check your internet connection and try again.')}};
+$('upClose').onclick=()=>$('dUp').close();$('upBuy').addEventListener('click',()=>$('dUp').close());
+$('goPro').addEventListener('click',e=>{if(!SALE){e.preventDefault();upsell()}});
+$('bTour').onclick=$('wTour').onclick=()=>{seen();tour(0)};
+$('tNext').onclick=()=>{if(tix>=TOUR.length-1){tour(-1);toast('You are all set. Click Help any time.')}else tour(tix+1)};
+$('tBack').onclick=()=>tour(tix-1);$('tSkip').onclick=$('tBlock').onclick=()=>tour(-1);
+$('bHelp').onclick=()=>{if(window.QKHelp)QKHelp.open()};
+$('wX').onclick=seen;
+addEventListener('resize',place);addEventListener('scroll',place,true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tix>=0)tour(-1)});
+document.addEventListener('click',e=>{if(!e.target.closest('#more'))$('more').open=false});
+$('mp').addEventListener('click',e=>{if(e.target.closest('button'))$('more').open=false});
+drawClients();drawCat();load();
+if(!SHOT&&FIRST&&!SEEN)$('wel').hidden=false;
+if(!SHOT&&IAB)$('iab').hidden=false;
+if(!SHOT&&!PRO)fetch('status.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.pro===false){SALE=false;$('goPro').textContent='Pro: coming soon';$('goPro').removeAttribute('target');$('upBuy').hidden=true;$('upSoon').hidden=false}}).catch(()=>{});
+const TP=(location.search.match(/[?&]t=([a-z0-9-]{2,40})/)||[])[1];
+if(TP&&!SHOT){history.replaceState(null,'',location.pathname+location.hash);fetch('templates/data.json').then(r=>r.json()).then(j=>{const p=Array.isArray(j)&&j.find(x=>x&&x.slug===TP);if(!p)return;const ty=p.type==='QUOTE'||p.type==='RECEIPT'?p.type:'INVOICE',tw=ty==='QUOTE'?'quote':ty==='RECEIPT'?'receipt':'invoice';const go=()=>{$('tpb').hidden=true;const own=!FIRST&&!isDemo();snap();S=Object.assign(clone(DEMO),{type:ty,from:own?S.from:p.from,to:p.to,items:p.items.map(i=>({d:i.d,q:i.q,p:i.p})),notes:p.notes||'',num:own&&S.num&&S.type===ty?nextNum(S.num):numFor(ty),cur:own?S.cur:(p.cur||'$'),lang:S.lang,tpl:S.tpl,color:S.color,pay:S.pay,dep:Math.max(0,+p.dep||0)});load();save();toast(p.name+' example loaded. Change anything you like.')};if(FIRST||isDemo())go();else{$('tpbT').textContent='Load the '+p.name.toLowerCase()+' '+tw+' example? It replaces the document on screen.';$('tpb').hidden=false;$('tpbY').onclick=go;$('tpbN').onclick=()=>$('tpb').hidden=true}}).catch(()=>{})}
+try{if(PRO&&sessionStorage.getItem('qkw')){sessionStorage.removeItem('qkw');toast('Net Fourteen Pro unlocked. Thank you!')}}catch(e){}
+addEventListener('hashchange',()=>tryUnlock());tryUnlock();
+async function tryUnlock(){const m=location.hash.match(/unlock=([0-9a-f]{32})/i);if(!m)return;history.replaceState(null,'',location.pathname+location.search);if(PRO)return toast('Net Fourteen Pro is already active');try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m[1].toLowerCase()));const h=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==UNLOCK)return alert('This unlock link is not valid. Please use the link from your Net Fourteen purchase.');LS.set(K+'_pro',1);try{sessionStorage.setItem('qkw','1')}catch(e){}location.reload()}catch(e){alert('Could not unlock in this browser. Please open the link in Chrome, Edge, Firefox or Safari.')}}
+if(!SHOT&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script src="help.js" defer></script>
+</body>
+</html>

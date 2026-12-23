@@ -1,0 +1,58 @@
+name: Render images
+# Renders the link-preview image (og.png), the social media images and video in social/,
+# and the sample PDF invoice (sample-invoice.pdf) that the home page links to.
+on:
+  push:
+    paths: ['og.html', 'social/src/**', 'app.html', 'templates/data.json', '.github/workflows/og.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: render-images
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fonts and ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq fonts-inter || echo "Inter font not available, using the fallback font"
+          fc-cache -f
+      - name: Render images and video
+        run: |
+          shot() { google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size="$1" --screenshot="$PWD/$2" "file://$PWD/$3"; }
+          shot 1200,630 og.png og.html
+          for i in 1 2 3 4; do
+            shot 1080,1350 "social/ig-$i.png" "social/src/slide$i.html"
+            shot 1080,1920 "social/tall-$i.png" "social/src/slide$i.html"
+            ffmpeg -loglevel error -y -i "social/ig-$i.png" -q:v 2 "social/ig-$i.jpg"
+            ffmpeg -loglevel error -y -i "social/tall-$i.png" -q:v 2 "social/tall-$i.jpg"
+          done
+          ffmpeg -loglevel error -y -loop 1 -t 3.5 -i social/tall-1.png -loop 1 -t 3.5 -i social/tall-2.png -loop 1 -t 3.5 -i social/tall-3.png -loop 1 -t 4.5 -i social/tall-4.png -f lavfi -t 15 -i anullsrc=r=44100:cl=stereo -filter_complex "[0:v][1:v][2:v][3:v]concat=n=4:v=1:a=0,fps=30,format=yuv420p[v]" -map "[v]" -map 4:a -c:v libx264 -crf 20 -c:a aac -shortest -movflags +faststart social/net-fourteen-15s.mp4
+          for f in social/src/tip-*.html; do
+            n=$(basename "$f" .html)
+            shot 1080,1350 "social/$n.png" "$f"
+            ffmpeg -loglevel error -y -i "social/$n.png" -q:v 2 "social/$n.jpg"
+          done
+          rm social/*.png
+      - name: Render the sample PDF
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 &
+          SRV=$!
+          sleep 2
+          google-chrome --headless=new --no-sandbox --disable-gpu --no-first-run --user-data-dir="$RUNNER_TEMP/chrome" --no-pdf-header-footer --virtual-time-budget=6000 --print-to-pdf="$PWD/sample-invoice.pdf" "http://127.0.0.1:8765/app.html?t=photographer"
+          kill "$SRV" || true
+          test -s sample-invoice.pdf
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add og.png social sample-invoice.pdf
+          if git commit -m "Render images and sample PDF"; then
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          else
+            echo "No change"
+          fi

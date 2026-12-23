@@ -1,0 +1,2289 @@
+[
+ {
+  "slug": "photographer",
+  "name": "Photographer",
+  "from": "Lena Park Photography\n18 Harbor Lane\nlena@example.com",
+  "to": "Brightside Events\n200 Market Street",
+  "items": [
+   {
+    "d": "Event photography, 6 hours",
+    "q": 1,
+    "p": 900
+   },
+   {
+    "d": "Edited high-resolution photos",
+    "q": 80,
+    "p": 4
+   },
+   {
+    "d": "Travel, 45 miles",
+    "q": 1,
+    "p": 45
+   }
+  ],
+  "notes": "Booking deposit of $300 received. Balance due within 14 days.\nImage use: personal and social media. Commercial license on request.",
+  "dep": 300,
+  "cur": "$"
+ },
+ {
+  "slug": "graphic-designer",
+  "name": "Graphic designer",
+  "from": "Northline Design Studio\n9 Canal Street\nhello@example.com",
+  "to": "Juniper Coffee Co.\n41 Station Road",
+  "items": [
+   {
+    "d": "Logo design, 3 concepts",
+    "q": 1,
+    "p": 650
+   },
+   {
+    "d": "Brand style guide",
+    "q": 1,
+    "p": 400
+   },
+   {
+    "d": "Extra revision round",
+    "q": 2,
+    "p": 75
+   }
+  ],
+  "notes": "Final files (AI, SVG, PNG) delivered after payment.\nPayment due within 14 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "web-developer",
+  "name": "Web developer",
+  "from": "Sam Okafor Web Development\nsam@example.com",
+  "to": "Harbor Physio Clinic\n12 Bay Road",
+  "items": [
+   {
+    "d": "Website build, 5 pages (milestone 2 of 3)",
+    "q": 1,
+    "p": 2400
+   },
+   {
+    "d": "Extra development hours",
+    "q": 6,
+    "p": 85
+   },
+   {
+    "d": "Hosting and maintenance, monthly",
+    "q": 1,
+    "p": 49
+   }
+  ],
+  "notes": "Milestone 2 of 3: design approved and pages built.\nPayment due within 14 days. Hosting renews monthly until cancelled.",
+  "cur": "$"
+ },
+ {
+  "slug": "freelance-writer",
+  "name": "Freelance writer",
+  "from": "Maya Chen, Writer\nmaya@example.com",
+  "to": "Greenway Magazine\nEditorial Team",
+  "items": [
+   {
+    "d": "Feature article, 1,500 words",
+    "q": 1500,
+    "p": 0.15
+   },
+   {
+    "d": "Keyword research",
+    "q": 1,
+    "p": 60
+   },
+   {
+    "d": "Extra edit round",
+    "q": 1,
+    "p": 40
+   }
+  ],
+  "notes": "Article: \"Ten Weekend Hikes Near the City\".\nRights transfer on full payment. Payment due within 30 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "consultant",
+  "name": "Consultant",
+  "from": "Rivera Advisory\nana@example.com",
+  "to": "Westbrook Logistics Ltd.\nFinance Department",
+  "items": [
+   {
+    "d": "Monthly advisory retainer",
+    "q": 1,
+    "p": 2000
+   },
+   {
+    "d": "Additional consulting hours",
+    "q": 5,
+    "p": 150
+   },
+   {
+    "d": "Travel expenses, at cost",
+    "q": 1,
+    "p": 180
+   }
+  ],
+  "notes": "Period: 1 to 31 March. PO number: 4471.\nPayment due within 30 days by bank transfer.",
+  "cur": "$"
+ },
+ {
+  "slug": "contractor",
+  "name": "Contractor",
+  "from": "Solid Ground Contracting\n77 Mill Road\noffice@example.com",
+  "to": "Priya Shah\n14 Elm Road",
+  "items": [
+   {
+    "d": "Labor: 2 workers, 8 hours each",
+    "q": 16,
+    "p": 55
+   },
+   {
+    "d": "Materials: lumber and fixings",
+    "q": 1,
+    "p": 640
+   },
+   {
+    "d": "Waste removal",
+    "q": 1,
+    "p": 120
+   }
+  ],
+  "notes": "Deck repair at 14 Elm Road, as quoted (Quote Q-031).\nPayment due within 14 days. Thank you for your business.",
+  "cur": "$"
+ },
+ {
+  "slug": "cleaning",
+  "name": "Cleaning",
+  "from": "Sparkle & Co. Cleaning\n5 Rose Court\nbook@example.com",
+  "to": "Tom and Alice Becker\n88 Oak Avenue",
+  "items": [
+   {
+    "d": "Weekly home cleaning, 3 hours",
+    "q": 4,
+    "p": 90
+   },
+   {
+    "d": "Inside oven clean",
+    "q": 1,
+    "p": 45
+   },
+   {
+    "d": "Interior windows",
+    "q": 1,
+    "p": 35
+   }
+  ],
+  "notes": "Visits on 3, 10, 17 and 24 March.\nPayment due within 7 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "handyman",
+  "name": "Handyman",
+  "from": "Fixit Home Repairs\n0123 456 789\nfixit@example.com",
+  "to": "Grace Miller\n3 Linden Street",
+  "items": [
+   {
+    "d": "Call-out fee",
+    "q": 1,
+    "p": 40
+   },
+   {
+    "d": "Labor (hours)",
+    "q": 3.5,
+    "p": 45
+   },
+   {
+    "d": "Parts: tap cartridge and seals",
+    "q": 1,
+    "p": 28
+   }
+  ],
+  "notes": "Fixed the leaking kitchen tap and rehung the bathroom door.\nPayment due on receipt. Bank transfer or card.",
+  "cur": "$"
+ },
+ {
+  "slug": "tutor",
+  "name": "Tutor",
+  "from": "Bright Minds Tutoring\njordan@example.com",
+  "to": "Carmen Rivera\n(parent of Sam Rivera)",
+  "items": [
+   {
+    "d": "Math tutoring, 1-hour lessons",
+    "q": 8,
+    "p": 40
+   },
+   {
+    "d": "Exam practice materials",
+    "q": 1,
+    "p": 15
+   }
+  ],
+  "notes": "Lessons for March. Student: Sam Rivera.\nPayment due before the first lesson of the month.",
+  "cur": "$"
+ },
+ {
+  "slug": "personal-trainer",
+  "name": "Personal trainer",
+  "from": "Core Strength Training\nalex@example.com",
+  "to": "Daniel Brooks",
+  "items": [
+   {
+    "d": "Personal training sessions, 60 minutes",
+    "q": 8,
+    "p": 55
+   },
+   {
+    "d": "Custom training and nutrition plan",
+    "q": 1,
+    "p": 80
+   }
+  ],
+  "notes": "Sessions valid for 8 weeks from the first session.\nPayment due before the first session.",
+  "cur": "$"
+ },
+ {
+  "slug": "videographer",
+  "name": "Videographer",
+  "from": "Reel North Video\nsam@example.com",
+  "to": "Oakridge Wedding Venue\n5 Hill Road",
+  "items": [
+   {
+    "d": "Filming day, 8 hours",
+    "q": 1,
+    "p": 1200
+   },
+   {
+    "d": "Editing, highlight film (hours)",
+    "q": 10,
+    "p": 60
+   },
+   {
+    "d": "Drone footage",
+    "q": 1,
+    "p": 250
+   }
+  ],
+  "notes": "Highlight film delivered within 4 weeks. Includes 2 rounds of changes.\nPayment due within 14 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "virtual-assistant",
+  "name": "Virtual assistant",
+  "from": "Clear Desk VA Services\nnina@example.com",
+  "to": "Bloom Wellness Studio\nAttn: Dana Lee",
+  "items": [
+   {
+    "d": "Monthly support package, 20 hours",
+    "q": 1,
+    "p": 600
+   },
+   {
+    "d": "Extra hours",
+    "q": 4.5,
+    "p": 32
+   },
+   {
+    "d": "Scheduling software, at cost",
+    "q": 1,
+    "p": 15
+   }
+  ],
+  "notes": "Period: March. Hours log available on request.\nPayment due within 7 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "translator",
+  "name": "Translator",
+  "from": "Lucia Romero Translations\nlucia@example.com",
+  "to": "Northgate Legal LLP\nAccounts Payable",
+  "items": [
+   {
+    "d": "Translation, Spanish to English (words)",
+    "q": 3200,
+    "p": 0.12
+   },
+   {
+    "d": "Proofreading by a second linguist",
+    "q": 1,
+    "p": 90
+   },
+   {
+    "d": "Rush delivery, 48 hours",
+    "q": 1,
+    "p": 75
+   }
+  ],
+  "notes": "Document: \"Supply Agreement v3\". Word count taken from the source file.\nPayment due within 30 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "dog-walker",
+  "name": "Dog walker",
+  "from": "Happy Tails Dog Walking\n0123 456 789",
+  "to": "Ruth Collins\n9 Maple Close",
+  "items": [
+   {
+    "d": "30-minute walk",
+    "q": 20,
+    "p": 18
+   },
+   {
+    "d": "Second dog, per walk",
+    "q": 20,
+    "p": 6
+   },
+   {
+    "d": "Weekend visit",
+    "q": 2,
+    "p": 25
+   }
+  ],
+  "notes": "Walks for March, Monday to Friday. Dogs: Bailey and Pip.\nPayment due within 7 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "babysitter",
+  "name": "Babysitter",
+  "from": "Emma Clarke, Babysitting\nemma@example.com",
+  "to": "The Patel family\n27 Cedar Drive",
+  "items": [
+   {
+    "d": "Babysitting, 2 children (hours)",
+    "q": 12,
+    "p": 18
+   },
+   {
+    "d": "After 11 pm (hours)",
+    "q": 2,
+    "p": 22
+   },
+   {
+    "d": "Taxi home",
+    "q": 1,
+    "p": 15
+   }
+  ],
+  "notes": "Dates: 7, 14 and 21 March.\nPayment due on receipt.",
+  "cur": "$"
+ },
+ {
+  "slug": "makeup-artist",
+  "name": "Makeup artist",
+  "from": "Glow by Aisha\naisha@example.com",
+  "to": "Chloe Martin\nWedding on 12 June",
+  "items": [
+   {
+    "d": "Bridal makeup",
+    "q": 1,
+    "p": 180
+   },
+   {
+    "d": "Bridesmaid makeup",
+    "q": 3,
+    "p": 85
+   },
+   {
+    "d": "Makeup trial",
+    "q": 1,
+    "p": 90
+   },
+   {
+    "d": "Travel and start before 7 am",
+    "q": 1,
+    "p": 60
+   }
+  ],
+  "notes": "Deposit of $150 paid at booking. Balance due 7 days before the wedding.",
+  "dep": 150,
+  "cur": "$"
+ },
+ {
+  "slug": "landscaping",
+  "name": "Landscaping",
+  "from": "Greenline Landscaping\n0123 456 789\nhello@example.com",
+  "to": "Mark Evans\n61 Park View",
+  "items": [
+   {
+    "d": "Garden clearance, 2 workers (hours)",
+    "q": 12,
+    "p": 40
+   },
+   {
+    "d": "Topsoil and mulch",
+    "q": 1,
+    "p": 210
+   },
+   {
+    "d": "Green waste removal",
+    "q": 1,
+    "p": 85
+   },
+   {
+    "d": "Lawn mowing, monthly plan",
+    "q": 1,
+    "p": 120
+   }
+  ],
+  "notes": "Work completed 10 to 12 April at 61 Park View.\nPayment due within 14 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "dj",
+  "name": "DJ",
+  "from": "DJ Marco Beats\nmarco@example.com",
+  "to": "Lakeside Hotel\nEvents Team",
+  "items": [
+   {
+    "d": "DJ performance, 5 hours",
+    "q": 1,
+    "p": 650
+   },
+   {
+    "d": "Extra hour",
+    "q": 1,
+    "p": 120
+   },
+   {
+    "d": "Lighting package",
+    "q": 1,
+    "p": 150
+   },
+   {
+    "d": "Travel",
+    "q": 1,
+    "p": 40
+   }
+  ],
+  "notes": "Event: company party, 18 May. Deposit of $200 received.\nBalance due within 7 days of the event.",
+  "dep": 200,
+  "cur": "$"
+ },
+ {
+  "slug": "wedding-planner",
+  "name": "Wedding planner",
+  "from": "Willow Lane Weddings\n42 Bridge Street\ncarla@example.com",
+  "to": "Ava Shah and Daniel Reyes\nWedding date: October 18\nCedar Hill Barn",
+  "items": [
+   {"d": "Venue coordination and vendor booking", "q": 1, "p": 1800},
+   {"d": "Rehearsal coordination", "q": 1, "p": 350},
+   {"d": "Day-of coordination, 10 hours", "q": 1, "p": 1500},
+   {"d": "Travel to venue, 60 miles", "q": 1, "p": 75}
+  ],
+  "notes": "Deposit of $1,200 received. Balance due 14 days before the wedding date.\nPlease send the final vendor list by October 1.",
+  "dep": 1200,
+  "cur": "$"
+ },
+ {
+  "slug": "florist",
+  "name": "Florist",
+  "from": "Fern and Fig Florals\n9 Market Row\nmara@example.com",
+  "to": "Hannah Brooks\nWedding at Lakeview Inn\nSeptember 6",
+  "items": [
+   {"d": "Bridal bouquet", "q": 1, "p": 185},
+   {"d": "Bridesmaid bouquets", "q": 4, "p": 65},
+   {"d": "Table centerpieces", "q": 12, "p": 48},
+   {"d": "Vase rental", "q": 12, "p": 4},
+   {"d": "Delivery and setup", "q": 1, "p": 120}
+  ],
+  "notes": "Deposit of $350 received. Balance due 7 days before the event.\nPlease confirm the final flower order by August 23.",
+  "dep": 350,
+  "cur": "$"
+ },
+ {
+  "slug": "caterer",
+  "name": "Caterer",
+  "from": "Copper Spoon Catering\n310 Mill Road\nelena@example.com",
+  "to": "Greenfield Library Foundation\nAnnual dinner, November 14\n55 Oak Avenue",
+  "items": [
+   {"d": "Dinner buffet, per guest", "q": 80, "p": 38},
+   {"d": "Service staff, 4 servers, 6 hours", "q": 1, "p": 720},
+   {"d": "Plate and glassware rental", "q": 80, "p": 3.5},
+   {"d": "Delivery and setup", "q": 1, "p": 150}
+  ],
+  "notes": "Deposit of $1,000 received. Balance due 7 days before the event.\nFinal guest count is due 10 days before the event.",
+  "dep": 1000,
+  "cur": "$"
+ },
+ {
+  "slug": "event-planner",
+  "name": "Event planner",
+  "from": "Brightline Events\n77 Pine Street\nmarcus@example.com",
+  "to": "Northfield Software\nAnnual team retreat, March 12\nHarbor View Hotel",
+  "items": [
+   {"d": "Event planning fee", "q": 1, "p": 2400},
+   {"d": "Venue sourcing and coordination", "q": 1, "p": 900},
+   {"d": "Day-of coordination, per hour", "q": 8, "p": 120},
+   {"d": "Equipment rentals", "q": 1, "p": 640},
+   {"d": "Travel, 80 miles", "q": 1, "p": 90}
+  ],
+  "notes": "Deposit of $1,500 received. Balance due 7 days before the event.\nExtra hours on the day are billed at $120 per hour.",
+  "dep": 1500,
+  "cur": "$"
+ },
+ {
+  "slug": "plumber",
+  "name": "Plumber",
+  "from": "Ramos Plumbing\n31 Oak Avenue\nsam@example.com",
+  "to": "Priya Nair\n88 Elm Court\nJob: Kitchen faucet repair",
+  "items": [
+   {"d": "Call-out fee", "q": 1, "p": 85},
+   {"d": "Labor, per hour", "q": 3, "p": 95},
+   {"d": "Faucet cartridge", "q": 1, "p": 42},
+   {"d": "Supply lines", "q": 2, "p": 14.5}
+  ],
+  "notes": "Payment due within 14 days.\nWork done: replaced the faucet cartridge and both supply lines.",
+  "cur": "$"
+ },
+ {
+  "slug": "electrician",
+  "name": "Electrician",
+  "from": "Bright Wire Electric\n9 Cedar Road\ndana@example.com",
+  "to": "Tom Becker\n120 Lakeview Drive\nJob: Kitchen outlet upgrade",
+  "items": [
+   {"d": "Labor, per hour", "q": 6, "p": 90},
+   {"d": "GFCI outlets", "q": 2, "p": 28},
+   {"d": "Wire, boxes and breaker", "q": 1, "p": 74},
+   {"d": "Permit fee", "q": 1, "p": 65}
+  ],
+  "notes": "Deposit of $100 received. Balance due when the work is finished.\nThe permit fee is billed at cost.",
+  "dep": 100,
+  "cur": "$"
+ },
+ {
+  "slug": "pressure-washing",
+  "name": "Pressure washing",
+  "from": "Clearview Pressure Washing\n5 Birch Lane\njake@example.com",
+  "to": "Maria Lopez\n47 Willow Drive",
+  "items": [
+   {"d": "Driveway, per sq ft", "q": 600, "p": 0.25},
+   {"d": "House siding, per sq ft", "q": 1200, "p": 0.2},
+   {"d": "Walkway and patio, per sq ft", "q": 300, "p": 0.25},
+   {"d": "Oil stain treatment", "q": 1, "p": 25}
+  ],
+  "notes": "Payment due on completion. Cash, card or bank transfer.\nPrices are per square foot of cleaned area.",
+  "cur": "$"
+ },
+ {
+  "slug": "painter",
+  "name": "Painter",
+  "from": "True Line Painting\n63 Summit Street\nowen@example.com",
+  "to": "Hannah Kim\n210 Orchard Way\nJob: Living room and hallway",
+  "items": [
+   {"d": "Interior painting, labor per hour", "q": 24, "p": 55},
+   {"d": "Patching and sanding", "q": 1, "p": 120},
+   {"d": "Paint and primer, per gallon", "q": 6, "p": 38},
+   {"d": "Tape and drop cloths", "q": 1, "p": 45}
+  ],
+  "notes": "Materials deposit of $273 received. Balance due when the job is finished.\nTwo coats on walls. Trim and ceilings are not included.",
+  "dep": 273,
+  "cur": "$"
+ },
+ {
+  "slug": "hair-stylist",
+  "name": "Hair stylist",
+  "from": "Nina Cole Hair\n14 Park Avenue\nnina@example.com",
+  "to": "Rachel Adams\nWedding party, June 8\n55 Rosewood Lane",
+  "items": [
+   {"d": "Bridal updo", "q": 1, "p": 150},
+   {"d": "Bridesmaid styling", "q": 3, "p": 75},
+   {"d": "Hair trial", "q": 1, "p": 60},
+   {"d": "Travel to venue, 20 miles", "q": 1, "p": 30},
+   {"d": "Shine spray, retail", "q": 1, "p": 18}
+  ],
+  "notes": "Booking deposit of $100 received. Balance due on the morning of the event.\nPlease have hair clean and dry on arrival.",
+  "dep": 100,
+  "cur": "$"
+ },
+ {
+  "slug": "snow-removal",
+  "name": "Snow removal",
+  "from": "North Star Snow Service\n7 Pine Ridge Road\nlee@example.com",
+  "to": "Gary Hughes\n32 Hillcrest Drive\nService period: December",
+  "items": [
+   {"d": "Driveway plowing, per visit", "q": 6, "p": 40},
+   {"d": "Walkway shoveling, per visit", "q": 6, "p": 15},
+   {"d": "Salting, per visit", "q": 4, "p": 12}
+  ],
+  "notes": "Payment due within 10 days.\nA visit happens after 2 inches of snow or more.",
+  "cur": "$"
+ },
+ {
+  "slug": "estimate",
+  "name": "Renovation",
+  "type": "QUOTE",
+  "from": "Harbor Home Renovations\n26 Maple Street\nchris@example.com",
+  "to": "Susan Pierce\n91 Linden Avenue\nJob: Kitchen remodel",
+  "items": [
+   {"d": "Demolition and haul-away", "q": 1, "p": 650},
+   {"d": "Cabinets, supply and install", "q": 1, "p": 4200},
+   {"d": "Countertop, per sq ft", "q": 30, "p": 65},
+   {"d": "Painting", "q": 1, "p": 480}
+  ],
+  "notes": "This is an estimate. The final price may change by up to 10% if we find hidden damage. We will ask you before doing any extra work.\nValid for 30 days.\nA deposit of $1,820 is due to start work.",
+  "cur": "$"
+ },
+ {
+  "slug": "receipt",
+  "name": "Sales",
+  "type": "RECEIPT",
+  "from": "Lantern Candle Shop\n8 Main Street\nhello@example.com",
+  "to": "Chris Morgan",
+  "items": [
+   {"d": "Soy candle, large", "q": 2, "p": 24},
+   {"d": "Soy candle, small", "q": 3, "p": 12},
+   {"d": "Gift wrap", "q": 2, "p": 3}
+  ],
+  "notes": "Paid in full by card on December 20.\nThank you for shopping with us.",
+  "cur": "$"
+ },
+ {
+  "slug": "roofing",
+  "name": "Roofing",
+  "from": "Summit Roofing Co.\n410 Ridge Road\nmarco@example.com",
+  "to": "David and Ana Brooks\n88 Cedar Court\nJob: Roof repair, rear slope",
+  "items": [
+   {
+    "d": "Tear-off and disposal, per square",
+    "q": 8,
+    "p": 85
+   },
+   {
+    "d": "Architectural shingles, per square",
+    "q": 8,
+    "p": 145
+   },
+   {
+    "d": "Underlayment and flashing",
+    "q": 1,
+    "p": 420
+   },
+   {
+    "d": "Roofing labor, per square",
+    "q": 8,
+    "p": 110
+   },
+   {
+    "d": "Dumpster rental",
+    "q": 1,
+    "p": 350
+   }
+  ],
+  "notes": "Materials deposit of $1,000 received. Balance due when the job is finished.\nWorkmanship warranty: 5 years.",
+  "dep": 1000,
+  "cur": "$"
+ },
+ {
+  "slug": "hvac",
+  "name": "HVAC technician",
+  "from": "Coolbreeze Heating & Air\n77 Industrial Drive\nservice@example.com",
+  "to": "Martin Lee\n15 Willow Street",
+  "items": [
+   {
+    "d": "Service call fee",
+    "q": 1,
+    "p": 89
+   },
+   {
+    "d": "Diagnosis and repair labor, per hour",
+    "q": 2,
+    "p": 95
+   },
+   {
+    "d": "Run capacitor, 45/5 MFD",
+    "q": 1,
+    "p": 65
+   },
+   {
+    "d": "Refrigerant R-410A, per pound",
+    "q": 2,
+    "p": 75
+   }
+  ],
+  "notes": "Payment due on completion.\nParts warranty: 1 year. Labor warranty: 90 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "car-detailing",
+  "name": "Car detailing",
+  "from": "Gleam Mobile Detailing\njay@example.com",
+  "to": "Priya Shah\n41 Maple Drive\nVehicle: 2019 Honda CR-V",
+  "items": [
+   {
+    "d": "Full interior detail",
+    "q": 1,
+    "p": 180
+   },
+   {
+    "d": "Exterior wash and clay bar",
+    "q": 1,
+    "p": 90
+   },
+   {
+    "d": "Ceramic spray sealant",
+    "q": 1,
+    "p": 60
+   },
+   {
+    "d": "Pet hair removal",
+    "q": 1,
+    "p": 40
+   },
+   {
+    "d": "Mobile service fee",
+    "q": 1,
+    "p": 15
+   }
+  ],
+  "notes": "Payment due on completion.\nThe sealant lasts about 3 months with regular washing.",
+  "cur": "$"
+ },
+ {
+  "slug": "carpenter",
+  "name": "Carpenter",
+  "from": "Oak & Pine Carpentry\n5 Mill Lane\ntom@example.com",
+  "to": "Grace Turner\n92 Hillside Road\nJob: Built-in bookshelves",
+  "items": [
+   {
+    "d": "Design and measuring",
+    "q": 1,
+    "p": 150
+   },
+   {
+    "d": "Carpentry labor, per hour",
+    "q": 30,
+    "p": 60
+   },
+   {
+    "d": "Oak plywood and hardwood trim",
+    "q": 1,
+    "p": 640
+   },
+   {
+    "d": "Hardware and finish",
+    "q": 1,
+    "p": 85
+   }
+  ],
+  "notes": "Materials deposit of $725 received. Balance due on completion.\nFinish: two coats of satin clear coat.",
+  "dep": 725,
+  "cur": "$"
+ },
+ {
+  "slug": "auto-repair",
+  "name": "Auto repair",
+  "from": "Eastside Auto Repair\n300 Commerce Street\nshop@example.com",
+  "to": "Kevin Ramos\n18 Lakeview Drive\nVehicle: 2016 Toyota Camry, 84,200 miles",
+  "items": [
+   {
+    "d": "Diagnostic, check engine light",
+    "q": 1,
+    "p": 95
+   },
+   {
+    "d": "Front brake labor, hours",
+    "q": 1.5,
+    "p": 120
+   },
+   {
+    "d": "Brake pads, front set",
+    "q": 1,
+    "p": 68
+   },
+   {
+    "d": "Brake rotors, front",
+    "q": 2,
+    "p": 74
+   },
+   {
+    "d": "Shop supplies",
+    "q": 1,
+    "p": 18
+   }
+  ],
+  "notes": "Payment due at pickup.\nParts warranty: 12 months or 12,000 miles.",
+  "cur": "$"
+ },
+ {
+  "slug": "pet-groomer",
+  "name": "Pet groomer",
+  "from": "Happy Paws Grooming\n22 Elm Street\nmia@example.com",
+  "to": "Laura Chen\nDog: Biscuit, goldendoodle",
+  "items": [
+   {
+    "d": "Full groom, large dog",
+    "q": 1,
+    "p": 95
+   },
+   {
+    "d": "De-matting, per 15 minutes",
+    "q": 2,
+    "p": 15
+   },
+   {
+    "d": "Nail grinding",
+    "q": 1,
+    "p": 15
+   },
+   {
+    "d": "Teeth brushing",
+    "q": 1,
+    "p": 10
+   }
+  ],
+  "notes": "Payment due at pickup.\nNext groom booked for March 14.",
+  "cur": "$"
+ },
+ {
+  "slug": "window-cleaning",
+  "name": "Window cleaning",
+  "from": "Crystal View Window Cleaning\nben@example.com",
+  "to": "Sofia Martinez\n27 Lark Street",
+  "items": [
+   {
+    "d": "Window cleaning, inside and out, per window",
+    "q": 18,
+    "p": 8
+   },
+   {
+    "d": "Screen cleaning, per screen",
+    "q": 18,
+    "p": 2
+   },
+   {
+    "d": "Track and sill cleaning",
+    "q": 1,
+    "p": 35
+   },
+   {
+    "d": "Second-floor windows, ladder work",
+    "q": 6,
+    "p": 4
+   }
+  ],
+  "notes": "Payment due on the day of service.\nNext clean booked for June.",
+  "cur": "$"
+ },
+ {
+  "slug": "junk-removal",
+  "name": "Junk removal",
+  "from": "Haul Away Pros\n12 Depot Road\ncarlos@example.com",
+  "to": "Megan O'Neill\n64 Birch Avenue\nJob: Garage clean-out",
+  "items": [
+   {
+    "d": "Junk removal, half truck load",
+    "q": 1,
+    "p": 275
+   },
+   {
+    "d": "Mattress disposal fee",
+    "q": 2,
+    "p": 25
+   },
+   {
+    "d": "Refrigerator removal",
+    "q": 1,
+    "p": 60
+   },
+   {
+    "d": "Stairs, extra labor",
+    "q": 1,
+    "p": 40
+   }
+  ],
+  "notes": "Payment due on completion.\nItems in good condition were donated where possible.",
+  "cur": "$"
+ },
+ {
+  "slug": "moving-company",
+  "name": "Moving company",
+  "from": "Steady Hands Moving\n800 Freight Lane\nbookings@example.com",
+  "to": "Jordan Ellis\nFrom: 14 Pine Street\nTo: 301 Lake Road, Apt 4",
+  "items": [
+   {
+    "d": "Movers, 3 movers, per hour",
+    "q": 5,
+    "p": 150
+   },
+   {
+    "d": "Moving truck, 26 ft",
+    "q": 1,
+    "p": 120
+   },
+   {
+    "d": "Travel time",
+    "q": 1,
+    "p": 75
+   },
+   {
+    "d": "Boxes and packing tape",
+    "q": 1,
+    "p": 65
+   },
+   {
+    "d": "Mattress bags",
+    "q": 2,
+    "p": 12
+   }
+  ],
+  "notes": "Booking deposit of $150 received. Balance due on the day of the move.\nThe hourly rate covers loading, driving and unloading.",
+  "dep": 150,
+  "cur": "$"
+ },
+ {
+  "slug": "tree-service",
+  "name": "Tree service",
+  "from": "Tall Oak Tree Care\n55 Forest Road\nluis@example.com",
+  "to": "Patricia Gomez\n9 Meadow Lane",
+  "items": [
+   {
+    "d": "Tree removal, 40 ft maple",
+    "q": 1,
+    "p": 950
+   },
+   {
+    "d": "Stump grinding",
+    "q": 1,
+    "p": 180
+   },
+   {
+    "d": "Crown trimming, 2 oak trees",
+    "q": 2,
+    "p": 275
+   },
+   {
+    "d": "Debris haul-away",
+    "q": 1,
+    "p": 150
+   }
+  ],
+  "notes": "Payment due within 7 days.\nWood left in rounds by the driveway, as agreed.",
+  "cur": "$"
+ },
+ {
+  "slug": "pool-cleaning",
+  "name": "Pool cleaning",
+  "from": "Blue Water Pool Service\nkate@example.com",
+  "to": "Robert Hayes\n17 Sunset Drive\nService month: July",
+  "items": [
+   {
+    "d": "Weekly pool service, per visit",
+    "q": 4,
+    "p": 45
+   },
+   {
+    "d": "Chemicals, chlorine and balancers",
+    "q": 1,
+    "p": 38
+   },
+   {
+    "d": "Filter cleaning",
+    "q": 1,
+    "p": 65
+   }
+  ],
+  "notes": "Payment due within 14 days.\nVisits on July 3, 10, 17 and 24.",
+  "cur": "$"
+ },
+ {
+  "slug": "locksmith",
+  "name": "Locksmith",
+  "from": "KeyRight Locksmiths\n40 Bridge Street\nhelp@example.com",
+  "to": "Daniel Price\n73 Harbor View",
+  "items": [
+   {
+    "d": "Call-out fee",
+    "q": 1,
+    "p": 65
+   },
+   {
+    "d": "After-hours charge",
+    "q": 1,
+    "p": 50
+   },
+   {
+    "d": "Lockout, door opened without damage",
+    "q": 1,
+    "p": 45
+   },
+   {
+    "d": "Deadbolt lock, supplied and fitted",
+    "q": 1,
+    "p": 89
+   },
+   {
+    "d": "Keys cut",
+    "q": 3,
+    "p": 5
+   }
+  ],
+  "notes": "Payment due on completion.\nNew lock and keys come with a 1-year parts warranty.",
+  "cur": "$"
+ },
+ {
+  "slug": "bookkeeper",
+  "name": "Bookkeeper",
+  "from": "Ledger Lane Bookkeeping\nanna@example.com",
+  "to": "Greenway Cafe LLC\n210 Main Street\nPeriod: April",
+  "items": [
+   {
+    "d": "Monthly bookkeeping, up to 100 transactions",
+    "q": 1,
+    "p": 350
+   },
+   {
+    "d": "Catch-up bookkeeping, per hour",
+    "q": 3,
+    "p": 55
+   },
+   {
+    "d": "Payroll processing, per employee",
+    "q": 6,
+    "p": 12
+   }
+  ],
+  "notes": "Payment due within 14 days.\nThe monthly fee covers bank reconciliation and a profit and loss report.",
+  "cur": "$"
+ },
+ {
+  "slug": "music-teacher",
+  "name": "Music teacher",
+  "from": "Maya Chen Piano Lessons\nmaya@example.com",
+  "to": "The Walker family\nStudent: Ella Walker",
+  "items": [
+   {
+    "d": "Piano lesson, 45 minutes",
+    "q": 4,
+    "p": 40
+   },
+   {
+    "d": "Lesson book, Grade 2",
+    "q": 1,
+    "p": 14
+   }
+  ],
+  "notes": "Lessons on May 2, 9, 16 and 23.\nPayment due before the first lesson of the month.\nMissed lessons need 24 hours' notice to be rescheduled.",
+  "cur": "$"
+ },
+ {
+  "slug": "massage-therapist",
+  "name": "Massage therapist",
+  "from": "Calm Hands Massage\n18 Willow Street\nbookings@example.com",
+  "to": "Laura Bennett",
+  "items": [
+   {
+    "d": "Deep tissue massage, 60 minutes",
+    "q": 1,
+    "p": 95
+   },
+   {
+    "d": "Hot stone add-on",
+    "q": 1,
+    "p": 20
+   }
+  ],
+  "notes": "Session on June 12.\nPayment due at the appointment.",
+  "cur": "$"
+ },
+ {
+  "slug": "flooring",
+  "name": "Flooring installer",
+  "from": "Solid Ground Flooring\n77 Mill Road\nsam@example.com",
+  "to": "Kevin and Rosa Tran\n45 Elm Court\nJob: Living room and hallway",
+  "items": [
+   {
+    "d": "Old carpet removal, per sq ft",
+    "q": 420,
+    "p": 0.75
+   },
+   {
+    "d": "Underlayment, per sq ft",
+    "q": 420,
+    "p": 0.6
+   },
+   {
+    "d": "Laminate installation, labor per sq ft",
+    "q": 420,
+    "p": 2.25
+   },
+   {
+    "d": "Laminate flooring, per sq ft",
+    "q": 450,
+    "p": 2.9
+   },
+   {
+    "d": "Baseboard trim, per linear ft",
+    "q": 110,
+    "p": 3.5
+   }
+  ],
+  "notes": "Deposit of $800 received for materials. Balance due when the job is finished.\nMaterial includes 7% extra for cuts and waste.",
+  "dep": 800,
+  "cur": "$"
+ },
+ {
+  "slug": "pest-control",
+  "name": "Pest control",
+  "from": "ClearHome Pest Control\n300 Industrial Way\noffice@example.com",
+  "to": "Brian Foster\n12 Hilltop Road",
+  "items": [
+   {
+    "d": "Inspection",
+    "q": 1,
+    "p": 75
+   },
+   {
+    "d": "Ant treatment, interior and exterior",
+    "q": 1,
+    "p": 180
+   },
+   {
+    "d": "Follow-up visit",
+    "q": 1,
+    "p": 60
+   }
+  ],
+  "notes": "Payment due within 14 days.\nFollow-up visit booked in 3 weeks. Retreatment is free within 30 days if ants return.",
+  "cur": "$"
+ },
+ {
+  "slug": "appliance-repair",
+  "name": "Appliance repair",
+  "from": "FixRight Appliance Repair\nservice@example.com",
+  "to": "Helen Clarke\n8 Orchard Lane\nAppliance: Washing machine",
+  "items": [
+   {
+    "d": "Diagnostic fee",
+    "q": 1,
+    "p": 85
+   },
+   {
+    "d": "Labor, per hour",
+    "q": 1.5,
+    "p": 90
+   },
+   {
+    "d": "Drain pump, part",
+    "q": 1,
+    "p": 68
+   },
+   {
+    "d": "Door seal, part",
+    "q": 1,
+    "p": 54
+   }
+  ],
+  "notes": "Payment due on completion.\nParts come with a 90-day warranty. Labor is guaranteed for 30 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "it-support",
+  "name": "IT support",
+  "from": "Byte Fix IT Services\nsupport@example.com",
+  "to": "Harper and Lane Law Office\n5 Court Street",
+  "items": [
+   {
+    "d": "On-site callout",
+    "q": 1,
+    "p": 60
+   },
+   {
+    "d": "On-site support, per hour",
+    "q": 2.5,
+    "p": 85
+   },
+   {
+    "d": "Remote support, per 15 minutes",
+    "q": 4,
+    "p": 20
+   },
+   {
+    "d": "Wi-Fi router, supplied and set up",
+    "q": 1,
+    "p": 149
+   }
+  ],
+  "notes": "Payment due within 14 days.\nWork: replaced the office router, fixed printer sharing and updated 4 laptops.",
+  "cur": "$"
+ },
+ {
+  "slug": "interior-designer",
+  "name": "Interior designer",
+  "from": "Nest and Light Interiors\nolivia@example.com",
+  "to": "Daniel and Priya Shah\n19 Park View\nProject: Living room",
+  "items": [
+   {
+    "d": "Design concept and mood board",
+    "q": 1,
+    "p": 650
+   },
+   {
+    "d": "Consultation, per hour",
+    "q": 4,
+    "p": 95
+   },
+   {
+    "d": "Floor plan and furniture layout",
+    "q": 1,
+    "p": 300
+   },
+   {
+    "d": "Sourcing and ordering, per hour",
+    "q": 3,
+    "p": 75
+   }
+  ],
+  "notes": "Retainer of $500 received at the start of the project. Balance due within 14 days.\nFurniture is ordered and billed by the suppliers.",
+  "dep": 500,
+  "cur": "$"
+ },
+ {
+  "slug": "home-inspector",
+  "name": "Home inspector",
+  "from": "TrueView Home Inspections\n120 Station Road\nreports@example.com",
+  "to": "Mia Robinson\nProperty: 33 Lakeview Drive",
+  "items": [
+   {
+    "d": "Home inspection, up to 2,500 sq ft",
+    "q": 1,
+    "p": 425
+   },
+   {
+    "d": "Radon test",
+    "q": 1,
+    "p": 150
+   },
+   {
+    "d": "Sewer scope",
+    "q": 1,
+    "p": 195
+   }
+  ],
+  "notes": "Payment due at the inspection.\nInspection on July 8. The written report will be emailed within 24 hours.",
+  "cur": "$"
+ },
+ {
+  "slug": "tailor",
+  "name": "Tailor",
+  "from": "Fine Stitch Alterations\n9 Market Lane\nhello@example.com",
+  "to": "James Wilson",
+  "items": [
+   {
+    "d": "Trouser hem",
+    "q": 2,
+    "p": 18
+   },
+   {
+    "d": "Suit jacket sleeves shortened",
+    "q": 1,
+    "p": 35
+   },
+   {
+    "d": "Take in waist",
+    "q": 1,
+    "p": 25
+   },
+   {
+    "d": "Replace zip",
+    "q": 1,
+    "p": 22
+   }
+  ],
+  "notes": "Ready for collection on May 14.\nPayment due on collection.",
+  "cur": "$"
+ },
+ {
+  "slug": "yoga-instructor",
+  "name": "Yoga instructor",
+  "from": "Ana Ruiz Yoga\nana@example.com",
+  "to": "Sunrise Studio\n44 River Street\nMonth: September",
+  "items": [
+   {
+    "d": "Vinyasa class, 60 minutes",
+    "q": 8,
+    "p": 45
+   },
+   {
+    "d": "Private session, 60 minutes",
+    "q": 2,
+    "p": 80
+   },
+   {
+    "d": "Workshop, 2 hours",
+    "q": 1,
+    "p": 150
+   }
+  ],
+  "notes": "Classes taught on Mondays and Thursdays in September.\nPayment due within 14 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "courier",
+  "name": "Courier",
+  "from": "Swift Route Courier\ndispatch@example.com",
+  "to": "Bloom Florist Ltd\n2 High Street\nWeek of: March 3",
+  "items": [
+   {
+    "d": "Same-day local delivery",
+    "q": 12,
+    "p": 15
+   },
+   {
+    "d": "Long-distance delivery, per mile",
+    "q": 64,
+    "p": 1.5
+   },
+   {
+    "d": "Waiting time, per 15 minutes",
+    "q": 3,
+    "p": 6
+   }
+  ],
+  "notes": "Payment due within 7 days.\nA list of delivery dates and addresses was sent by email.",
+  "cur": "$"
+ },
+ {
+  "slug": "drywall",
+  "name": "Drywall",
+  "from": "Smooth Wall Drywall\nrick@example.com",
+  "to": "Andrea Lopez\n61 Spring Street\nJob: Basement finishing",
+  "items": [
+   {
+    "d": "Drywall sheets, 4x8, supplied",
+    "q": 38,
+    "p": 16
+   },
+   {
+    "d": "Hang drywall, per sheet",
+    "q": 38,
+    "p": 18
+   },
+   {
+    "d": "Tape, mud and sand, per sq ft",
+    "q": 1216,
+    "p": 0.65
+   },
+   {
+    "d": "Corner bead and screws",
+    "q": 1,
+    "p": 85
+   }
+  ],
+  "notes": "Payment due within 7 days.\nFinished to level 4, ready for primer.",
+  "cur": "$"
+ },
+ {
+  "slug": "concrete",
+  "name": "Concrete",
+  "from": "Bedrock Concrete Co.\n15 Quarry Road\nmatt@example.com",
+  "to": "Steve and Karen Hall\n90 Oak Ridge Drive\nJob: New driveway",
+  "items": [
+   {
+    "d": "Excavation and gravel base",
+    "q": 1,
+    "p": 900
+   },
+   {
+    "d": "Forms and rebar",
+    "q": 1,
+    "p": 650
+   },
+   {
+    "d": "Concrete, per cubic yard",
+    "q": 9,
+    "p": 165
+   },
+   {
+    "d": "Pour, finish and broom texture",
+    "q": 1,
+    "p": 1100
+   },
+   {
+    "d": "Sealer",
+    "q": 1,
+    "p": 180
+   }
+  ],
+  "notes": "Deposit of $1,000 received. Balance due when the job is finished.\nKeep cars off the new driveway for 7 days.",
+  "dep": 1000,
+  "cur": "$"
+ },
+ {
+  "slug": "fencing",
+  "name": "Fencing",
+  "from": "Straight Line Fencing\nnick@example.com",
+  "to": "Laura and Tim Becker\n7 Cherry Lane",
+  "items": [
+   {
+    "d": "Cedar privacy fence, 6 ft, per linear ft",
+    "q": 140,
+    "p": 38
+   },
+   {
+    "d": "Walk gate, 4 ft",
+    "q": 1,
+    "p": 350
+   },
+   {
+    "d": "Old fence removal, per linear ft",
+    "q": 140,
+    "p": 4
+   }
+  ],
+  "notes": "Deposit of $1,500 received for materials. Balance due when the fence is finished.\nPosts set in concrete. Workmanship warranty: 2 years.",
+  "dep": 1500,
+  "cur": "$"
+ },
+ {
+  "slug": "social-media-manager",
+  "name": "Social media manager",
+  "from": "Kim Social Studio\nkim@example.com",
+  "to": "Bright Bakes Bakery\nMonth: October",
+  "items": [
+   {
+    "d": "Social media management, 3 platforms, monthly",
+    "q": 1,
+    "p": 750
+   },
+   {
+    "d": "Extra Reels, edited",
+    "q": 4,
+    "p": 60
+   },
+   {
+    "d": "Ad campaign setup and management",
+    "q": 1,
+    "p": 200
+   }
+  ],
+  "notes": "Payment due within 14 days.\nAd spend is paid by the client directly and is not included.",
+  "cur": "$"
+ },
+ {
+  "slug": "tattoo-artist",
+  "name": "Tattoo artist",
+  "from": "Ink and Iron Studio\nbookings@example.com",
+  "to": "Sam Carter\nPiece: Forearm sleeve, session 2",
+  "items": [
+   {
+    "d": "Tattoo session, per hour",
+    "q": 4,
+    "p": 150
+   },
+   {
+    "d": "Custom design time",
+    "q": 1,
+    "p": 100
+   }
+  ],
+  "notes": "Booking deposit of $200 received and taken off this session.\nAftercare instructions were given at the end of the session.",
+  "dep": 200,
+  "cur": "$"
+ },
+ {
+  "slug": "piano-tuner",
+  "name": "Piano tuner",
+  "from": "True Pitch Piano Service\nalex@example.com",
+  "to": "Grace Mitchell\n14 Linden Avenue",
+  "items": [
+   {
+    "d": "Piano tuning, upright",
+    "q": 1,
+    "p": 140
+   },
+   {
+    "d": "Pitch raise",
+    "q": 1,
+    "p": 60
+   },
+   {
+    "d": "Sticking key repair",
+    "q": 2,
+    "p": 15
+   }
+  ],
+  "notes": "Payment due on the day.\nNext tuning recommended in 6 months.",
+  "cur": "$"
+ },
+ {
+  "slug": "tile-installer",
+  "name": "Tile installer",
+  "from": "Straight Line Tiling\nalex@example.com",
+  "to": "Priya Shah\n27 Elm Court\nJob: Bathroom floor",
+  "items": [
+   {
+    "d": "Porcelain tile, per sq ft, supplied",
+    "q": 120,
+    "p": 4.5
+   },
+   {
+    "d": "Tile installation, per sq ft",
+    "q": 120,
+    "p": 9
+   },
+   {
+    "d": "Remove old tile and prepare floor",
+    "q": 1,
+    "p": 250
+   },
+   {
+    "d": "Grout and sealing",
+    "q": 1,
+    "p": 120
+   }
+  ],
+  "notes": "Payment due within 14 days.\nLeave the grout to cure before heavy cleaning.",
+  "cur": "$"
+ },
+ {
+  "slug": "welder",
+  "name": "Welder",
+  "from": "Arc and Spark Welding\n4 Foundry Lane\njoe@example.com",
+  "to": "Martin Gray\n12 Hill Road\nJob: Gate hinge repair and new latch",
+  "items": [
+   {
+    "d": "Mobile welding, per hour",
+    "q": 3,
+    "p": 95
+   },
+   {
+    "d": "Steel flat bar and tube",
+    "q": 1,
+    "p": 140
+   },
+   {
+    "d": "Call-out fee",
+    "q": 1,
+    "p": 60
+   }
+  ],
+  "notes": "Payment due within 7 days.\nWelds primed. Paint within a week to stop rust.",
+  "cur": "$"
+ },
+ {
+  "slug": "carpet-cleaning",
+  "name": "Carpet cleaning",
+  "from": "Fresh Fibers Carpet Care\nbookings@example.com",
+  "to": "Laura Bennett\n8 Maple Avenue",
+  "items": [
+   {
+    "d": "Carpet cleaning, per room",
+    "q": 4,
+    "p": 45
+   },
+   {
+    "d": "Stairs, per step",
+    "q": 13,
+    "p": 4
+   },
+   {
+    "d": "Stain treatment",
+    "q": 2,
+    "p": 15
+   }
+  ],
+  "notes": "Payment due on completion.\nCarpets should be dry in 4 to 6 hours.",
+  "cur": "$"
+ },
+ {
+  "slug": "gutter-cleaning",
+  "name": "Gutter cleaning",
+  "from": "Clear Flow Gutters\n555 Ridge Road\nsam@example.com",
+  "to": "Tom and Ellen Price\n19 Birch Lane",
+  "items": [
+   {
+    "d": "Gutter cleaning, per linear foot",
+    "q": 160,
+    "p": 1.25
+   },
+   {
+    "d": "Downspout flush",
+    "q": 4,
+    "p": 15
+   },
+   {
+    "d": "Reattach loose gutter bracket",
+    "q": 1,
+    "p": 45
+   }
+  ],
+  "notes": "Payment due within 7 days.\nAll debris bagged and removed.",
+  "cur": "$"
+ },
+ {
+  "slug": "cake-maker",
+  "name": "Cake maker",
+  "from": "Sugar and Crumb Cakes\nhello@example.com",
+  "to": "Hannah Reed\nWedding on June 14",
+  "items": [
+   {
+    "d": "Three-tier wedding cake, serves 100",
+    "q": 1,
+    "p": 450
+   },
+   {
+    "d": "Sugar flowers",
+    "q": 1,
+    "p": 80
+   },
+   {
+    "d": "Delivery and set-up",
+    "q": 1,
+    "p": 50
+   }
+  ],
+  "notes": "Deposit of $150 received with the order.\nBalance due one week before the wedding.",
+  "dep": 150,
+  "cur": "$"
+ },
+ {
+  "slug": "life-coach",
+  "name": "Life coach",
+  "from": "Jordan Ellis Coaching\njordan@example.com",
+  "to": "Chris Walker\nchris@example.com",
+  "items": [
+   {
+    "d": "Intake session, 90 minutes",
+    "q": 1,
+    "p": 150
+   },
+   {
+    "d": "Coaching session, 60 minutes",
+    "q": 6,
+    "p": 120
+   }
+  ],
+  "notes": "Payment due within 7 days.\nSessions run weekly by video call.",
+  "cur": "$"
+ },
+ {
+  "slug": "mason",
+  "name": "Mason",
+  "from": "Keystone Masonry\n41 Mill Street\ndan@example.com",
+  "to": "Nora Fitzgerald\n6 Garden Row\nJob: Garden wall, 20 ft",
+  "items": [
+   {
+    "d": "Brick, supplied",
+    "q": 600,
+    "p": 0.9
+   },
+   {
+    "d": "Mortar, sand and ties",
+    "q": 1,
+    "p": 160
+   },
+   {
+    "d": "Footing, dig and pour",
+    "q": 1,
+    "p": 750
+   },
+   {
+    "d": "Lay brick wall, per sq ft",
+    "q": 80,
+    "p": 18
+   }
+  ],
+  "notes": "Deposit of $500 received for materials.\nBalance due within 7 days of completion.",
+  "dep": 500,
+  "cur": "$"
+ },
+ {
+  "slug": "chimney-sweep",
+  "name": "Chimney sweep",
+  "from": "Top Hat Chimney Sweeps\nbookings@example.com",
+  "to": "Graham Hughes\n3 Church Lane",
+  "items": [
+   {
+    "d": "Chimney sweep, wood stove",
+    "q": 1,
+    "p": 150
+   },
+   {
+    "d": "Camera inspection",
+    "q": 1,
+    "p": 95
+   },
+   {
+    "d": "Chimney cap, supplied and fitted",
+    "q": 1,
+    "p": 120
+   }
+  ],
+  "notes": "Payment due on the day.\nInspection photos sent by email.",
+  "cur": "$"
+ },
+ {
+  "slug": "garage-door-repair",
+  "name": "Garage door repair",
+  "from": "Liftright Garage Doors\n200 Depot Road\nservice@example.com",
+  "to": "Kevin Moore\n58 Cedar Drive",
+  "items": [
+   {
+    "d": "Service call",
+    "q": 1,
+    "p": 75
+   },
+   {
+    "d": "Torsion springs, pair",
+    "q": 1,
+    "p": 160
+   },
+   {
+    "d": "Rollers",
+    "q": 10,
+    "p": 8
+   },
+   {
+    "d": "Labor, per hour",
+    "q": 1.5,
+    "p": 90
+   }
+  ],
+  "notes": "Payment due on completion.\nDoor balanced and tested.",
+  "cur": "$"
+ },
+ {
+  "slug": "proofreader",
+  "name": "Proofreader",
+  "from": "Clean Copy Editing\nmia@example.com",
+  "to": "Northfield Press\naccounts@example.com\nProject: Novel manuscript",
+  "items": [
+   {
+    "d": "Proofreading, per 1,000 words",
+    "q": 82,
+    "p": 12
+   },
+   {
+    "d": "Rush delivery, 5 days",
+    "q": 1,
+    "p": 150
+   }
+  ],
+  "notes": "Payment due within 30 days.\nTracked changes returned on March 3.",
+  "cur": "$"
+ },
+ {
+  "slug": "voice-over-artist",
+  "name": "Voice-over artist",
+  "from": "Sam Rivera Voice\nsam@example.com",
+  "to": "Brightside Studio\nProject: Explainer video",
+  "items": [
+   {
+    "d": "Recording session, up to 1 hour",
+    "q": 1,
+    "p": 250
+   },
+   {
+    "d": "Usage, online video, 1 year",
+    "q": 1,
+    "p": 300
+   },
+   {
+    "d": "Pickups and edits",
+    "q": 1,
+    "p": 50
+   }
+  ],
+  "notes": "Payment due within 14 days.\nAudio delivered as WAV files.",
+  "cur": "$"
+ },
+ {
+  "slug": "personal-chef",
+  "name": "Personal chef",
+  "from": "Table for Two Private Chef\nchef@example.com",
+  "to": "Daniel and Rosa Kim\nDinner party, 8 guests",
+  "items": [
+   {
+    "d": "Chef service, dinner for 8",
+    "q": 1,
+    "p": 400
+   },
+   {
+    "d": "Groceries, at cost",
+    "q": 1,
+    "p": 186.4
+   },
+   {
+    "d": "Serving and clean-up, per hour",
+    "q": 2,
+    "p": 35
+   }
+  ],
+  "notes": "Deposit of $100 received with the booking.\nBalance due within 3 days. Grocery receipts sent by email.",
+  "dep": 100,
+  "cur": "$"
+ },
+ {
+  "slug": "driving-instructor",
+  "name": "Driving instructor",
+  "from": "Green Light Driving School\nlessons@example.com",
+  "to": "Ella Turner\nella@example.com",
+  "items": [
+   {
+    "d": "Driving lesson, 1 hour",
+    "q": 5,
+    "p": 45
+   },
+   {
+    "d": "Test day, car and warm-up lesson",
+    "q": 1,
+    "p": 90
+   }
+  ],
+  "notes": "Payment due before the next lesson.\nLessons on March 2, 5, 9, 12 and 16.",
+  "cur": "$"
+ },
+ {
+  "slug": "swim-instructor",
+  "name": "Swim instructor",
+  "from": "Blue Lane Swim Lessons\ncoach@example.com",
+  "to": "Megan Ross\nFor: Lily and Max Ross",
+  "items": [
+   {
+    "d": "Private lesson, 30 minutes",
+    "q": 4,
+    "p": 35
+   },
+   {
+    "d": "Group lesson, 45 minutes, per child",
+    "q": 8,
+    "p": 18
+   }
+  ],
+  "notes": "Payment due within 7 days.\nLessons at Riverside Pool, Saturdays in March.",
+  "cur": "$"
+ },
+ {
+  "slug": "pet-sitter",
+  "name": "Pet sitter",
+  "from": "Happy Paws Pet Sitting\nhello@example.com",
+  "to": "Owen Clarke\n22 Willow Way\nPets: Bella (dog), Milo (cat)",
+  "items": [
+   {
+    "d": "Home visit, 30 minutes",
+    "q": 6,
+    "p": 22
+   },
+   {
+    "d": "Overnight stay",
+    "q": 3,
+    "p": 65
+   },
+   {
+    "d": "Extra pet, per night",
+    "q": 3,
+    "p": 10
+   }
+  ],
+  "notes": "Payment due within 7 days.\nDaily photo updates sent by text.",
+  "cur": "$"
+ },
+ {
+  "slug": "bartender",
+  "name": "Bartender",
+  "from": "Shaken Mobile Bar\nbook@example.com",
+  "to": "Jess Martin\nBirthday party, 60 guests",
+  "items": [
+   {
+    "d": "Bartender, per hour",
+    "q": 5,
+    "p": 40
+   },
+   {
+    "d": "Set-up and pack-down",
+    "q": 1,
+    "p": 60
+   },
+   {
+    "d": "Mixers, ice and garnishes",
+    "q": 1,
+    "p": 120
+   }
+  ],
+  "notes": "Deposit of $100 received with the booking.\nBalance due on the day of the event.",
+  "dep": 100,
+  "cur": "$"
+ },
+ {
+  "slug": "upholsterer",
+  "name": "Upholsterer",
+  "from": "Stitch and Frame Upholstery\n9 Weaver Street\nanna@example.com",
+  "to": "Ruth Collins\nJob: Reupholster armchair",
+  "items": [
+   {
+    "d": "Reupholster armchair, labor",
+    "q": 1,
+    "p": 380
+   },
+   {
+    "d": "Fabric, per yard",
+    "q": 7,
+    "p": 28
+   },
+   {
+    "d": "New seat foam",
+    "q": 1,
+    "p": 65
+   }
+  ],
+  "notes": "Deposit of $200 received when the fabric was ordered.\nBalance due on collection.",
+  "dep": 200,
+  "cur": "$"
+ },
+ {
+  "slug": "musician",
+  "name": "Event musician",
+  "from": "Anna Lee, Acoustic Guitar and Vocals\nanna@example.com",
+  "to": "James and Olivia Grant\nWedding on May 23",
+  "items": [
+   {
+    "d": "Ceremony music",
+    "q": 1,
+    "p": 300
+   },
+   {
+    "d": "Drinks reception, 2 sets",
+    "q": 1,
+    "p": 450
+   },
+   {
+    "d": "Learn a requested song",
+    "q": 1,
+    "p": 75
+   },
+   {
+    "d": "Travel, per mile",
+    "q": 40,
+    "p": 0.5
+   }
+  ],
+  "notes": "Deposit of $200 received to hold the date.\nBalance due 14 days before the wedding.",
+  "dep": 200,
+  "cur": "$"
+ },
+ {
+  "slug": "bike-mechanic",
+  "name": "Bike mechanic",
+  "from": "Spoke and Chain Bike Repair\n12 Station Road\nshop@example.com",
+  "to": "Leo Harris\nBike: Trek road bike",
+  "items": [
+   {
+    "d": "Full service",
+    "q": 1,
+    "p": 85
+   },
+   {
+    "d": "Chain",
+    "q": 1,
+    "p": 32
+   },
+   {
+    "d": "Brake pads, pair",
+    "q": 2,
+    "p": 14
+   },
+   {
+    "d": "Fit new cables, labor",
+    "q": 1,
+    "p": 20
+   }
+  ],
+  "notes": "Payment due on collection.\nGears and brakes adjusted and tested.",
+  "cur": "$"
+ },
+ {
+  "slug": "phone-repair",
+  "name": "Phone repair",
+  "from": "Quick Fix Phone Repair\n77 High Street\nhelp@example.com",
+  "to": "Ben Ward\nDevice: smartphone, cracked screen",
+  "items": [
+   {
+    "d": "Replacement screen",
+    "q": 1,
+    "p": 129
+   },
+   {
+    "d": "Screen fitting, labor",
+    "q": 1,
+    "p": 40
+   },
+   {
+    "d": "Screen protector",
+    "q": 1,
+    "p": 12
+   }
+  ],
+  "notes": "Payment due on collection.\nRepair tested before collection. Parts warranty: 90 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "dog-trainer",
+  "name": "Dog trainer",
+  "from": "Good Dog Training\nhello@example.com",
+  "to": "Amy Foster\nDog: Max, 8-month Labrador",
+  "items": [
+   {
+    "d": "Assessment session, 90 minutes",
+    "q": 1,
+    "p": 95
+   },
+   {
+    "d": "Private training session, 1 hour",
+    "q": 4,
+    "p": 70
+   }
+  ],
+  "notes": "Payment due within 7 days.\nSessions at your home, weekly through April.",
+  "cur": "$"
+ },
+ {
+  "slug": "sprinkler-repair",
+  "name": "Sprinkler repair",
+  "from": "Green Zone Irrigation\nservice@example.com",
+  "to": "Carlos Diaz\n14 Meadow Lane",
+  "items": [
+   {
+    "d": "Service call",
+    "q": 1,
+    "p": 65
+   },
+   {
+    "d": "Sprinkler heads, replaced",
+    "q": 5,
+    "p": 18
+   },
+   {
+    "d": "Valve repair",
+    "q": 1,
+    "p": 85
+   },
+   {
+    "d": "Labor, per hour",
+    "q": 1.5,
+    "p": 70
+   }
+  ],
+  "notes": "Payment due within 7 days.\nAll zones run and checked.",
+  "cur": "$"
+ },
+ {
+  "slug": "sign-maker",
+  "name": "Sign maker",
+  "from": "Bold Letter Signs\n5 Print Works Lane\norders@example.com",
+  "to": "Corner Bakery\nJob: Shop front sign",
+  "items": [
+   {
+    "d": "Sign design, with 2 proofs",
+    "q": 1,
+    "p": 150
+   },
+   {
+    "d": "Aluminum sign, 6 ft x 2 ft, printed",
+    "q": 1,
+    "p": 420
+   },
+   {
+    "d": "Installation",
+    "q": 1,
+    "p": 180
+   }
+  ],
+  "notes": "Deposit of $300 received when the design was approved.\nBalance due on installation.",
+  "dep": 300,
+  "cur": "$"
+ },
+ {
+  "slug": "drone-pilot",
+  "name": "Drone pilot",
+  "from": "High View Aerial\npilot@example.com",
+  "to": "Coastline Realty\nProperty: 40 Shore Road",
+  "items": [
+   {
+    "d": "Aerial shoot, up to 1 hour on site",
+    "q": 1,
+    "p": 250
+   },
+   {
+    "d": "Edited photos",
+    "q": 15,
+    "p": 10
+   },
+   {
+    "d": "Edited video, 60 seconds",
+    "q": 1,
+    "p": 150
+   },
+   {
+    "d": "Travel, per mile",
+    "q": 30,
+    "p": 0.6
+   }
+  ],
+  "notes": "Payment due within 14 days.\nFiles delivered by download link.",
+  "cur": "$"
+ },
+ {
+  "slug": "tax-preparer",
+  "name": "Tax preparer",
+  "from": "Clear Books Tax Service\n30 Market Street\noffice@example.com",
+  "to": "Rachel and Tom Evans\nTax year 2026",
+  "items": [
+   {
+    "d": "Personal tax return",
+    "q": 1,
+    "p": 225
+   },
+   {
+    "d": "Self-employment schedule",
+    "q": 1,
+    "p": 120
+   },
+   {
+    "d": "Rental property schedule",
+    "q": 1,
+    "p": 90
+   },
+   {
+    "d": "Consultation, per hour",
+    "q": 1,
+    "p": 80
+   }
+  ],
+  "notes": "Payment due before filing.\nCopies of your return sent by secure email.",
+  "cur": "$"
+ },
+ {
+  "slug": "video-editor",
+  "name": "Video editor",
+  "from": "Cut and Frame Editing\nnoah@example.com",
+  "to": "Riverbend Coffee\nProject: Brand video, 2 minutes",
+  "items": [
+   {
+    "d": "Editing, per hour",
+    "q": 12,
+    "p": 55
+   },
+   {
+    "d": "Color grading",
+    "q": 1,
+    "p": 150
+   },
+   {
+    "d": "Music license",
+    "q": 1,
+    "p": 49
+   },
+   {
+    "d": "Extra revision round",
+    "q": 1,
+    "p": 110
+   }
+  ],
+  "notes": "Payment due within 14 days.\nFinal file delivered in 4K by download link.",
+  "cur": "$"
+ },
+ {
+  "slug": "podcast-editor",
+  "name": "Podcast editor",
+  "from": "Clean Cut Audio\nhello@example.com",
+  "to": "The Small Shop Podcast\nEpisodes 41 to 44",
+  "items": [
+   {
+    "d": "Episode edit and mix, up to 60 minutes",
+    "q": 4,
+    "p": 85
+   },
+   {
+    "d": "Show notes",
+    "q": 4,
+    "p": 25
+   }
+  ],
+  "notes": "Payment due within 14 days.\nThis invoice covers the episodes delivered in March.",
+  "cur": "$"
+ },
+ {
+  "slug": "window-tinting",
+  "name": "Window tinting",
+  "from": "Shade Pro Tinting\n8 Commerce Way\nbook@example.com",
+  "to": "Jake Morris\nVehicle: 4-door sedan",
+  "items": [
+   {
+    "d": "Tint, side and rear windows, ceramic film",
+    "q": 1,
+    "p": 320
+   },
+   {
+    "d": "Remove old tint",
+    "q": 1,
+    "p": 75
+   },
+   {
+    "d": "Windshield sun strip",
+    "q": 1,
+    "p": 40
+   }
+  ],
+  "notes": "Payment due on collection.\nDon't roll the windows down for 3 days.",
+  "cur": "$"
+ },
+ {
+  "slug": "mobile-mechanic",
+  "name": "Mobile mechanic",
+  "from": "Roadside Wrench Mobile Repairs\nfix@example.com",
+  "to": "Sara Lin\nVehicle: 2017 hatchback",
+  "items": [
+   {
+    "d": "Call-out fee",
+    "q": 1,
+    "p": 50
+   },
+   {
+    "d": "Brake pads, front",
+    "q": 1,
+    "p": 58
+   },
+   {
+    "d": "Brake rotors, front, pair",
+    "q": 1,
+    "p": 110
+   },
+   {
+    "d": "Labor, per hour",
+    "q": 2,
+    "p": 85
+   }
+  ],
+  "notes": "Payment due on completion.\nBrakes tested on a short drive.",
+  "cur": "$"
+ },
+ {
+  "slug": "party-rentals",
+  "name": "Party rentals",
+  "from": "Big Day Party Rentals\n120 Warehouse Road\nrentals@example.com",
+  "to": "Melissa Grant\nParty on Saturday, June 6",
+  "items": [
+   {
+    "d": "Bounce house, full day",
+    "q": 1,
+    "p": 175
+   },
+   {
+    "d": "Folding tables",
+    "q": 6,
+    "p": 10
+   },
+   {
+    "d": "Folding chairs",
+    "q": 40,
+    "p": 2.5
+   },
+   {
+    "d": "Delivery, set-up and pickup",
+    "q": 1,
+    "p": 75
+   }
+  ],
+  "notes": "Deposit of $100 received to hold the date.\nBalance due on delivery.",
+  "dep": 100,
+  "cur": "$"
+ }
+]
