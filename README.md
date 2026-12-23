@@ -18,7 +18,7 @@ Your logo, 3 templates and your brand color, saved clients, history with CSV exp
 
 A payment plan splits an invoice into a deposit and later payments. Each payment has its own due date, and you tick it when it is paid. The PDF shows the schedule, and reminder emails ask for the next payment.
 
-**[Get Pro →](https://manhal0.gumroad.com/l/quotekit)**
+**[Get Pro →](https://netfourteen.gumroad.com/l/pro)**
 
 ## Later ideas (TODO, not built yet)
 
