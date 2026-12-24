@@ -1,6 +1,6 @@
 # Net Fourteen: free invoice, quote & receipt maker
 
-Make an invoice in 60 seconds and save it as a PDF. No sign-up, nothing to install, and your data never leaves your browser.
+Make an invoice and save it as a PDF. No sign-up, nothing to install, and your data never leaves your browser.
 
 **[Open the free app →](https://helollama.github.io/netfourteen/app.html)**
 

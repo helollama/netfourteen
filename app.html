@@ -30,8 +30,9 @@ button:hover,select:hover,.btn:hover{border-color:#cbd5e1;background:#f8fafc}
 .go{background:var(--ink);color:#fff;border-color:var(--ink)}
 .go:hover{background:#1e293b;border-color:#1e293b}
 .sm{padding:5px 10px;font-size:13px;border-radius:7px}
-.x{border:0;background:none;font-size:22px;line-height:1;padding:2px 6px;color:var(--mut)}
+.x{border:0;background:none;font-size:22px;line-height:1;padding:2px 6px;color:var(--ink2)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label:has(.vh:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
 .tsel{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
 .tsel select{font-weight:600}
 .menu{position:relative}
@@ -81,7 +82,7 @@ textarea{min-height:92px;resize:vertical}
 .sched .pd{color:#15803d;font-weight:600}
 .pt{font-style:normal;font-size:10px;font-weight:700;background:#fef3c7;color:#92400e;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px;letter-spacing:.3px}
 .pro-on .pt{display:none}
-body:not(.pro-on) .pro{opacity:.6}
+body:not(.pro-on) .pro{opacity:.85}
 .chk{display:flex!important;align-items:center;color:var(--ink)!important;font-size:14px!important;margin-top:14px!important}
 .hint{font-size:12.5px;color:var(--mut);margin:12px 0 0}
 .pvh{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0 2px 10px;font-size:13px;color:#475569}
@@ -181,7 +182,7 @@ body{background:#fff}
 <button id="bDemo">Load the example</button>
 <hr>
 <button id="bBackup">Back up my data</button>
-<label>Restore a backup<input type="file" id="fRestore" accept=".json,application/json" hidden></label>
+<label>Restore a backup<input type="file" id="fRestore" accept=".json,application/json" class="vh"></label>
 <button id="bOffline" hidden>Download offline copy</button>
 <hr>
 <button id="bTour">Take the 30-second tour</button>
@@ -219,16 +220,16 @@ body{background:#fff}
 <label class="chk pro" data-f="The PAID stamp"><input type="checkbox" id="paid">Mark as PAID<i class="pt">PRO</i></label></div>
 <div class="sec" id="s6"><h3><i>6</i>Look and language</h3>
 <div class="row"><div><label for="lang">Invoice language</label><select id="lang"><option value="en">English</option><option value="es">Espa&ntilde;ol</option><option value="fr">Fran&ccedil;ais</option><option value="de">Deutsch</option><option value="pt">Portugu&ecirc;s</option><option value="it">Italiano</option><option value="nl">Nederlands</option></select></div><div><label for="tpl">Template<i class="pt">PRO</i></label><select id="tpl" class="pro" data-f="Templates"><option value="classic">Classic</option><option value="modern">Modern</option><option value="minimal">Minimal</option></select></div></div>
-<div class="row"><div><label>Logo<i class="pt">PRO</i></label><div class="lk"><label class="btn pro" data-f="Your logo">Upload<input type="file" id="fLogo" accept="image/*" hidden></label><button id="bNoLogo" class="sm pro" data-f="Your logo" title="Remove logo" aria-label="Remove logo">&times;</button></div></div>
-<div><label>Signature<i class="pt">PRO</i></label><div class="lk"><label class="btn pro" data-f="Your signature">Upload<input type="file" id="fSig" accept="image/*" hidden></label><button id="bNoSig" class="sm pro" data-f="Your signature" title="Remove signature" aria-label="Remove signature">&times;</button></div></div>
+<div class="row"><div><label>Logo<i class="pt">PRO</i></label><div class="lk"><label class="btn pro" data-f="Your logo">Upload<input type="file" id="fLogo" accept="image/*" class="vh" aria-label="Upload your logo"></label><button id="bNoLogo" class="sm pro" data-f="Your logo" title="Remove logo" aria-label="Remove logo">&times;</button></div></div>
+<div><label>Signature<i class="pt">PRO</i></label><div class="lk"><label class="btn pro" data-f="Your signature">Upload<input type="file" id="fSig" accept="image/*" class="vh" aria-label="Upload your signature"></label><button id="bNoSig" class="sm pro" data-f="Your signature" title="Remove signature" aria-label="Remove signature">&times;</button></div></div>
 <div><label for="color">Color<i class="pt">PRO</i></label><input type="color" id="color" class="pro" data-f="Brand color"></div></div>
-<p class="hint">Your work saves automatically in this browser. Nothing is uploaded.</p></div>
+<p class="hint">Your work saves automatically in this browser. Nothing is uploaded. <a href="https://helollama.github.io/netfourteen/privacy.html" target="_blank" rel="noopener">Privacy and terms</a></p></div>
 </section>
 <section class="pv" aria-label="Preview"><div class="pvh"><b>Live preview</b><span><span id="pvhT">This is what your PDF will look like. In the print window, choose "Save as PDF".</span></span></div><div id="doc"></div></section>
 </main>
 <dialog id="dUp" aria-labelledby="upH">
 <p class="feat" id="upFeat"></p>
-<h3 id="upH">Get paid faster with Net Fourteen Pro</h3>
+<h3 id="upH">See who owes you with Net Fourteen Pro</h3>
 <ul class="ul">
 <li><b>A Pay online link</b> on your invoices, for PayPal, Stripe or Wise</li>
 <li><b>A payment tracker</b> that shows what is unpaid and overdue, and writes reminder emails for you</li>
@@ -315,7 +316,7 @@ doc.innerHTML=`<div class="top"><div><h2>${L(k)}</h2><div class="mut">#${esc(d.n
 (d.notes?`<div class="notes"><b>${L(16)}</b><div class="mut">${esc(d.notes)}</div></div>`:'')+sg+
 (PRO?'':'<div class="brand">Made with Net Fourteen, the free invoice maker · <a href="https://helollama.github.io/netfourteen/">helollama.github.io/netfourteen</a></div>')}
 function dl(text,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
-function snap(){if(!PRO||!S.num||S.num==='__proto__')return;const c=calc(S);hist[S.num]=Object.assign(clone(S),{total:c.tot,bal:c.bal,saved:Date.now()});LS.set(K+'_hist',hist)}
+function snap(){if(!PRO||!S.num||S.num==='__proto__'||isDemo())return;const c=calc(S);hist[S.num]=Object.assign(clone(S),{total:c.tot,bal:c.bal,saved:Date.now()});LS.set(K+'_hist',hist)}
 function nextNum(n){n=String(n||'INV-000');const m=n.match(/^(.*?)(\d+)(\D*)$/);for(let i=1;i<1000;i++){const r=m?m[1]+String(+m[2]+i).padStart(m[2].length,'0')+m[3]:n+'-'+(i+1);if(!has(hist,r))return r}return n+'-'+Date.now()}
 function lastNum(t){let b=null;for(const k in hist)if(hist[k].type===t&&(!b||(hist[k].saved||0)>(hist[b].saved||0)))b=k;return b}
 function status(h){if(h.type==='QUOTE')return'quote';if(h.type==='RECEIPT')return'receipt';if(h.paid||(+h.total>0&&h.bal!=null&&Math.round(+h.bal*100)<=0))return'paid';const n=nextPart(h),due=n&&n.due?n.due:h.due;return due&&due<today()?'overdue':'unpaid'}
@@ -334,7 +335,7 @@ const TOUR=[['s1','Start with your details','Type your business name, address an
 function tour(i){tix=i;const on=i>=0&&i<TOUR.length;['tSpot','tTip','tBlock'].forEach(x=>$(x).hidden=!on);if(!on)return;const t=TOUR[i],el=$(t[0]);$('tH').textContent=t[1];$('tP').textContent=t[2];$('tN').textContent=(i+1)+' of '+TOUR.length;$('tBack').hidden=!i;$('tNext').textContent=i===TOUR.length-1?'Done':'Next';el.scrollIntoView({block:el.offsetHeight>innerHeight*.7?'start':'center'});place();$('tNext').focus()}
 function place(){if(tix<0)return;const r=$(TOUR[tix][0]).getBoundingClientRect(),vw=innerWidth,vh=innerHeight,t=Math.max(r.top-6,8),l=Math.max(r.left-6,8),b=Math.min(r.bottom+6,vh-8),rt=Math.min(r.right+6,vw-8),s=$('tSpot').style,tip=$('tTip');s.top=t+'px';s.left=l+'px';s.width=Math.max(rt-l,0)+'px';s.height=Math.max(b-t,0)+'px';const th=tip.offsetHeight,tw=tip.offsetWidth;let y=b+12;if(y+th>vh-8)y=t-th-12;if(y<8)y=vh-th-16;tip.style.top=y+'px';tip.style.left=Math.min(Math.max(l,12),vw-tw-12)+'px'}
 document.body.classList.toggle('pro-on',PRO);$('badge').hidden=!PRO;$('goPro').hidden=PRO;$('goPro').href=$('upBuy').href=BUY;if(PRO_BUILD)$('home').removeAttribute('href');$('bOffline').hidden=!(PRO&&!PRO_BUILD&&/^https?:$/.test(location.protocol));
-if(!PRO)['click','mousedown','keydown'].forEach(t=>document.addEventListener(t,e=>{if(t==='keydown'&&/^(Tab|Escape)$/.test(e.key))return;const p=e.target.closest&&e.target.closest('.pro');if(p){e.preventDefault();e.stopPropagation();if(t==='click')upsell(p.dataset.f)}},true));
+if(!PRO)['click','mousedown','keydown'].forEach(t=>document.addEventListener(t,e=>{if(t==='keydown'&&(e.ctrlKey||e.metaKey||/^(Tab|Escape)$/.test(e.key)))return;const p=e.target.closest&&e.target.closest('.pro');if(p){e.preventDefault();e.stopPropagation();if(t==='click'||/^(Enter|.)$/.test(e.key))upsell(p.dataset.f)}},true));
 F.forEach(f=>$(f).addEventListener('input',edit));$('paid').addEventListener('change',edit);
 $('type').addEventListener('input',()=>{const n=$('num'),ty=$('type').value,m=n.value.match(/^(INV|Q|R)-(\d+)$/),p={INVOICE:'INV',QUOTE:'Q',RECEIPT:'R'}[ty];if(!m||!p||m[1]===p)return;const v=p+'-'+m[2];n.value=v===num0||!has(hist,v)?v:numFor(ty);save()});
 $('items').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i==null||!S.items[i])return;S.items[i][t.dataset.k]=t.value;edit()});

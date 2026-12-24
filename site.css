@@ -149,7 +149,7 @@ h2{font-size:38px;line-height:1.12;letter-spacing:-.9px;margin:0 0 12px}
 .cmp thead .pc{background:#e8f0fe}
 .cmp thead .pc small{color:#475569}
 .cmp .y svg{width:20px;height:20px;color:#16a34a;vertical-align:middle}
-.cmp .no{color:#94a3b8;font-weight:600}
+.cmp .no{color:var(--mut);font-weight:600}
 .cmp-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 0}
 .ptitle{font-size:24px;margin:56px 0 8px}
 .psub{text-align:center;color:var(--ink2);margin:0 auto 22px;max-width:560px}
